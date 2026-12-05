@@ -18,6 +18,7 @@ export function validateBackupPayload(value: unknown): string | null {
   for (const property of properties) {
     if (!isText(property.name) || !property.name.trim() || property.name.length > 90 || !isText(property.address) || !property.address.trim() || property.address.length > 180) return 'A property is missing a valid name or address.';
     if (!isText(property.propertyType) || typeof property.bedrooms !== 'number' || !Number.isInteger(property.bedrooms) || property.bedrooms < 0 || typeof property.rentAmount !== 'number' || !Number.isFinite(property.rentAmount) || property.rentAmount <= 0) return 'A property has an invalid type, bedroom count, or rent amount.';
+    if (property.monthlyBudget !== undefined && (typeof property.monthlyBudget !== 'number' || !Number.isFinite(property.monthlyBudget) || property.monthlyBudget <= 0)) return 'A property has an invalid monthly housing budget.';
     if (!validDuration(property.rentDuration) || (property.rentDuration === 'custom' && (typeof property.rentPeriodMonths !== 'number' || !Number.isInteger(property.rentPeriodMonths) || property.rentPeriodMonths < 1 || property.rentPeriodMonths > 120)) || !validDate(property.inspectionDate) || !validTimestamp(property.createdAt) || !validTimestamp(property.updatedAt)) return 'A property has an invalid rent period or date.';
     if (!isText(property.notes)) return 'A property notes field is invalid.';
   }
