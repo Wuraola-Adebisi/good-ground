@@ -18,9 +18,10 @@ export function extractDocumentTerms(text: string, extractedAt = new Date().toIS
   const source = truncated ? normalised.slice(0, maxCharacters) : normalised;
   const findings: DocumentTermFinding[] = [];
   const seen = new Set<string>();
-  source.split('\n').forEach((rawLine, index) => {
-    const excerpt = rawLine.trim().replace(/\s+/g, ' ');
-    if (!excerpt || excerpt.length < 5) return;
+  const lines = source.split('\n');
+  for (let index = 0; index < lines.length && findings.length < 200; index++) {
+    const excerpt = lines[index].trim().replace(/\s+/g, ' ');
+    if (!excerpt || excerpt.length < 5) continue;
     for (const rule of rules) {
       if (!rule.pattern.test(excerpt)) continue;
       const key = rule.category + ':' + index;
@@ -33,8 +34,7 @@ export function extractDocumentTerms(text: string, extractedAt = new Date().toIS
         sourceReference: { kind: 'line', startLine: index + 1, endLine: index + 1 },
         matchType: 'keyword_match',
       });
-      if (findings.length >= 200) return;
     }
-  });
+  }
   return { version: 1 as const, extractedAt, sourceMimeType: 'text/plain' as const, truncated, findings };
 }
