@@ -372,8 +372,8 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   useEffect(() => {
     const metadata: Record<string, { title: string; description: string }> = {
-      '/': { title: 'Good Ground | Rental inspection and cost checklist', description: 'Inspect a rental in Nigeria, record concerns and questions, understand upfront fees and recurring costs, and compare properties before you commit.' },
-      '/app': { title: 'Your renting workspace | Good Ground', description: 'Organise rental property details, inspection checks, costs, questions, and photo evidence.' },
+      '/': { title: 'Good Ground | Make a better move', description: 'Inspect a rental in Nigeria, record concerns and questions, understand upfront fees and recurring costs, and compare properties before you commit.' },
+      '/app': { title: 'Your housing workspace | Good Ground', description: 'Organise rental property details, inspection checks, costs, questions, and photo evidence.' },
       '/inspection-checklist': { title: 'Rental inspection checklist for Nigeria | Good Ground', description: 'Use this practical rental viewing checklist to review building condition, water, electricity, surroundings, security, and tenancy paperwork.' },
       '/contact': { title: 'Contact Good Ground', description: 'Get in touch with Good Ground about product questions, feedback, or the rental inspection checklist.' },
       '/privacy': { title: 'Privacy policy | Good Ground', description: 'Understand how Good Ground handles locally stored property details, inspection notes, photos, and exported backups.' },
