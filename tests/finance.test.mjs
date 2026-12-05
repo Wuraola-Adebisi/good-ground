@@ -188,3 +188,18 @@ test('backup validator preserves property source, contact, and decision dossier 
   payload.properties[0].decisionStatus = 'verified';
   assert.match(validateBackupPayload(payload), /decision status is invalid/);
 });
+
+test('backup validator accepts evidence records and rejects unsafe external links', () => {
+  const payload = backup();
+  payload.details[0].evidence = [
+    { id:'e1', propertyId:'p1', kind:'link', name:'Original listing', description:'Listing captured before viewing', source:'Property site', capturedAt:'2026-10-10', url:'https://example.com/listing' },
+    { id:'e2', propertyId:'p1', kind:'document', name:'Tenancy draft', description:'Draft supplied by agent', source:'Agent', capturedAt:'2026-10-10', mimeType:'application/pdf', blob:'data:application/pdf;base64,JVBERi0=' },
+    { id:'e3', propertyId:'p1', kind:'note', name:'Repair promise', description:'Agent said the leak would be fixed', source:'Viewing conversation', capturedAt:'2026-10-10' },
+  ];
+  assert.equal(validateBackupPayload(payload), null);
+  payload.details[0].evidence[0].url = 'javascript:alert(1)';
+  assert.match(validateBackupPayload(payload), /evidence link is invalid/);
+  payload.details[0].evidence[0].url = 'https://example.com/listing';
+  payload.details[0].evidence.push({...payload.details[0].evidence[2], id:'e3'});
+  assert.match(validateBackupPayload(payload), /duplicate cost, question, or photo IDs/);
+});
