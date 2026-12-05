@@ -203,3 +203,12 @@ test('backup validator accepts evidence records and rejects unsafe external link
   payload.details[0].evidence.push({...payload.details[0].evidence[2], id:'e3'});
   assert.match(validateBackupPayload(payload), /duplicate cost, question, or photo IDs/);
 });
+
+test('evidence records are persisted and removed with their property', async () => {
+  const item = { id:'evidence-1', propertyId:'evidence-property', kind:'note', name:'Repair promise', description:'Agent confirmed repair in writing', source:'Agent message', capturedAt:'2026-10-10' };
+  await database.saveProperty(property({id:'evidence-property'}));
+  await database.saveEvidence(item);
+  assert.deepEqual(await database.getEvidence('evidence-property'), [item]);
+  await database.deleteProperty('evidence-property');
+  assert.deepEqual(await database.getEvidence('evidence-property'), []);
+});
