@@ -79,3 +79,11 @@ test('document finding groups omit empty topics and keep stable topic order', ()
   ];
   assert.deepEqual(groupDocumentFindings(findings).map(([category]) => category), ['restriction', 'notice']);
 });
+
+test('document term matching keeps prohibitions out of obligations and recognises plural repairs', () => {
+  const prohibited = findingsForPdfPage('The tenant must not sublet the property.', 7, '2026-12-05T12:00:00.000Z');
+  assert.deepEqual(prohibited.map(item => item.category), ['restriction']);
+  const repairs = findingsForPdfPage('The landlord is responsible for repairs to the roof.', 8, '2026-12-05T12:00:00.000Z');
+  assert.ok(repairs.some(item => item.category === 'maintenance'));
+  assert.ok(repairs.some(item => item.category === 'obligation'));
+});
