@@ -13,7 +13,14 @@ const validEvidenceAttachment = (mime: unknown, blob: unknown) => { if (!isText(
 const validDocumentExtraction = (value: unknown) => {
   if (!isRecord(value) || value.version !== 1 || !validTimestamp(value.extractedAt) || !['text/plain','application/pdf'].includes(String(value.sourceMimeType)) || typeof value.truncated !== 'boolean' || (value.noText !== undefined && typeof value.noText !== 'boolean') || !Array.isArray(value.findings) || value.findings.length > 200) return false;
   const categories = ['rent','deposit','fee','payment_date','obligation','restriction','notice','maintenance'];
-  return value.findings.every(finding => isRecord(finding) && isText(finding.id) && categories.includes(String(finding.category)) && isText(finding.excerpt) && finding.excerpt.length <= 600 && finding.matchType === 'keyword_match' && isRecord(finding.sourceReference) && ((finding.sourceReference.kind === 'line' && Number.isInteger(finding.sourceReference.startLine) && Number(finding.sourceReference.startLine) > 0 && finding.sourceReference.endLine === finding.sourceReference.startLine) || (finding.sourceReference.kind === 'page' && Number.isInteger(finding.sourceReference.page) && Number(finding.sourceReference.page) > 0)));
+  const ocrPages = value.ocrPages ?? [];
+  if (!Array.isArray(ocrPages) || ocrPages.length > 20 || !ocrPages.every(page => Number.isInteger(page) && Number(page) > 0) || !unique(ocrPages as number[])) return false;
+  return value.findings.every(finding => {
+    if (!isRecord(finding) || !isText(finding.id) || !categories.includes(String(finding.category)) || !isText(finding.excerpt) || finding.excerpt.length > 600 || !['keyword_match','ocr_keyword_match'].includes(String(finding.matchType)) || !isRecord(finding.sourceReference)) return false;
+    if (finding.sourceReference.kind === 'line') return value.sourceMimeType === 'text/plain' && finding.matchType === 'keyword_match' && Number.isInteger(finding.sourceReference.startLine) && Number(finding.sourceReference.startLine) > 0 && finding.sourceReference.endLine === finding.sourceReference.startLine;
+    if (finding.sourceReference.kind !== 'page' || value.sourceMimeType !== 'application/pdf' || !Number.isInteger(finding.sourceReference.page) || Number(finding.sourceReference.page) <= 0) return false;
+    return finding.matchType !== 'ocr_keyword_match' || (ocrPages as number[]).includes(Number(finding.sourceReference.page));
+  });
 };
 
 export function validateBackupPayload(value: unknown): string | null {
