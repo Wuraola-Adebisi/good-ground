@@ -72,8 +72,7 @@ function SiteFooter() {
         <div className="site-footer-brand">
           <Brand />
           <p>
-            A more considered way to inspect a rental, understand the costs, and
-            make your next move.
+            A clearer way to assess a place, understand the costs, and make your next move.
           </p>
         </div>
         <div className="site-footer-links">
@@ -112,14 +111,10 @@ function Landing() {
               <span /> Housing decisions, made clearer
             </span>
             <h1>
-              Good Ground,
-              <br />
-              <em>look a little closer.</em>
+              Make a better move.<br /><em>with the full picture.</em>
             </h1>
             <p className="hero-description">
-              A property viewing can move quickly. Keep track of what you
-              notice, what you need to ask, and what it will really cost before
-              you commit.
+              Compare the real cost of a place, keep your observations and unanswered questions together, and make a decision you can stand behind.
             </p>
             <div className="hero-actions">
               <a
@@ -754,8 +749,7 @@ function LegalPage({ path }: { path: string }) {
               This policy may change as the product develops. It is a
               plain-language description of how the app works, not legal advice
               and not a statement that the product meets any specific data
-              protection law. For questions about this policy, contact{" "}
-              the contact details published with the product.
+              protection law. Contact details will be published here before launch.
             </p>
           </>
         ) : terms ? (
@@ -800,19 +794,16 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <h2>Contact</h2>
             <p>
-              Questions about these terms can be sent to{" "}
-              the contact details published with the product.
+              Contact details will be published here before launch.
             </p>
           </>
         ) : (
           <>
             <p className="legal-lead">
-              Questions, feedback, or something you think would make a rental
-              viewing easier to navigate?
+              Questions or feedback about Good Ground?
             </p>
             <p>
-              For product questions and feedback, email{" "}
-              the contact details published with the product.
+              Contact details will be published here before launch.
             </p>
             <p>
               Good Ground helps you organise your own research and records. It does not
@@ -822,7 +813,7 @@ function LegalPage({ path }: { path: string }) {
             <div className="contact-cta">
               <a className="site-button site-button-primary" href="/app?start=property">Open your workspace <ArrowRight size={17} /></a>
               <a className="site-text-link" href="/app?start=property">
-                Start an inspection <ArrowRight size={16} />
+                Open your workspace <ArrowRight size={16} />
               </a>
             </div>
           </>
