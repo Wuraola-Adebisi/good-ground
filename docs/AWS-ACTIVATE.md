@@ -1,8 +1,8 @@
-# AWS Activate use case: Before you rent
+# AWS Activate use case: Good Ground
 
 ## Product and current state
 
-Before you rent is a Nigeria-focused rental inspection and decision-support tool. It helps renters record visible observations, costs, follow-up questions, and photo evidence, then compare properties before committing to a rental.
+Good Ground is a Nigeria-focused rental inspection and decision-support tool. It helps renters record visible observations, costs, follow-up questions, and photo evidence, then compare properties before committing to a rental.
 
 The frontend's working copy remains in browser IndexedDB. JSON export/import continues to work without an account. The optional cloud-backup implementation is being added to support a specific user need: preserving an inspection record outside one browser and restoring it on another device. It is a manually uploaded snapshot, not continuous synchronisation.
 
@@ -25,12 +25,12 @@ The API derives the S3 object key from the authenticated Cognito subject. The br
 
 1. Install the AWS SAM CLI and configure an AWS account/profile with permission to create the stack.
 2. From the repository root, run `sam build --template-file infra/template.yaml`.
-3. Deploy with `sam deploy --guided --template-file infra/template.yaml`. Set `AppOrigin` to the exact deployed origin (for example, `https://usebeforeyourent.com`).
+3. Deploy with `sam deploy --guided --template-file infra/template.yaml`. Set `AppOrigin` to the exact HTTPS origin configured for Good Ground.
 4. Copy the stack outputs into Vercel project environment variables:
    - `VITE_AWS_REGION` = `AwsRegion`
    - `VITE_COGNITO_USER_POOL_ID` = `CognitoUserPoolId`
    - `VITE_COGNITO_CLIENT_ID` = `CognitoUserPoolClientId`
-   - `VITE_RENT_API_URL` = `ApiBaseUrl`
+   - `VITE_GOOD_GROUND_API_URL` = `ApiBaseUrl`
 5. Redeploy the Vercel frontend after setting the variables.
 6. Test account creation, email confirmation, sign-in, upload, restore on a second browser/device, overwrite confirmation, delete-cloud-backup, expired-session handling, and unauthenticated API rejection. Confirm a user cannot retrieve another user's backup.
 7. Review CloudWatch logs, S3 bucket configuration, Cognito settings, retention expectations, and actual costs. Add alarms/budgets before inviting broader use.
@@ -39,7 +39,7 @@ The API derives the S3 object key from the authenticated Cognito subject. The br
 
 Use wording such as the following only when it accurately reflects the current application stage:
 
-> Before you rent helps renters in Nigeria document property inspections, record rental costs and unanswered questions, and compare options before committing. The current working copy is stored locally in the browser, and we are developing an opt-in cloud-backup capability so users can preserve their inspection records and restore them on another device. AWS will support the authenticated backup API, private encrypted storage for user-submitted records and photo evidence, and operational monitoring. We are using managed serverless services to keep infrastructure proportionate to an early-stage product and will validate the feature before expanding usage.
+> Good Ground helps renters in Nigeria document property inspections, record rental costs and unanswered questions, and compare options before committing. The current working copy is stored locally in the browser, and we are developing an opt-in cloud-backup capability so users can preserve their inspection records and restore them on another device. AWS will support the authenticated backup API, private encrypted storage for user-submitted records and photo evidence, and operational monitoring. We are using managed serverless services to keep infrastructure proportionate to an early-stage product and will validate the feature before expanding usage.
 
 After deployment and testing, update the wording to say the cloud-backup feature is available. Do not imply live sync, automatic backup, a safety-verification system, AI features, or a production user base.
 
