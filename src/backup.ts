@@ -9,6 +9,7 @@ const validTimestamp = (value: unknown) => isText(value) && !Number.isNaN(Date.p
 const validDuration = (value: unknown) => ['month', 'quarter', 'half_year', 'year', 'custom'].includes(String(value));
 const unique = (values: string[]) => new Set(values).size === values.length;
 const validHttpUrl = (value: unknown) => { if (!isText(value)) return false; try { const parsed = new URL(value); return parsed.protocol === 'http:' || parsed.protocol === 'https:'; } catch { return false; } };
+const validEvidenceAttachment = (mime: unknown, blob: unknown) => { if (!isText(mime) || !isText(blob)) return false; const allowed = ['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'].includes(mime) || mime.startsWith('image/'); if (!allowed) return false; const prefix = 'data:'+mime+';base64,'; return blob.startsWith(prefix) && /^[A-Za-z0-9+/]*={0,2}$/.test(blob.slice(prefix.length)); };
 
 export function validateBackupPayload(value: unknown): string | null {
   if (!isRecord(value) || value.schemaVersion !== 1 || !Array.isArray(value.properties) || !Array.isArray(value.details)) return 'This is not a supported Good Ground backup.';
@@ -57,7 +58,7 @@ export function validateBackupPayload(value: unknown): string | null {
     for (const item of evidence) {
       if (!isText(item.id) || item.propertyId !== id || !['document','link','note'].includes(String(item.kind)) || !isText(item.name) || !item.name.trim() || item.name.length > 120 || !isText(item.description) || item.description.length > 1000 || !isText(item.source) || item.source.length > 160 || !validDate(item.capturedAt)) return 'An evidence record is invalid or belongs to another property.';
       if (item.kind === 'link' && (!isText(item.url) || item.url.length > 2000 || !validHttpUrl(item.url))) return 'An evidence link is invalid.';
-      if (item.kind === 'document' && (!isText(item.mimeType) || !['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'].includes(item.mimeType) && !item.mimeType.startsWith('image/') || !isText(item.blob) || !new RegExp('^data:'+item.mimeType.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\if (item.kind === 'document' && (!isText(item.mimeType) || !isText(item.blob) || !/^data:[^;]+;base64,[A-Za-z0-9+/]*={0,2}$/.test(item.blob))) return 'An attached evidence document is invalid.';')+';base64,[A-Za-z0-9+/]*={0,2}
+      if (item.kind === 'document' && !validEvidenceAttachment(item.mimeType, item.blob)) return 'An attached evidence document is invalid.';
       if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
       seenEvidence.push(item.id as string);
     }
