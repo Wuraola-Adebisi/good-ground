@@ -1,12 +1,12 @@
 {
-  "name": "Before you rent",
-  "short_name": "Before you rent",
-  "description": "Inspect a rental, track costs and questions, and compare properties before committing.",
+  "name": "Good Ground",
+  "short_name": "Good Ground",
+  "description": "Assess places, understand the costs, and compare your options with clearer evidence.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f7f6f2",
-  "theme_color": "#294d3b",
+  "background_color": "#F7F4EA",
+  "theme_color": "#344B3B",
   "lang": "en-NG",
   "categories": [
     "utilities",
