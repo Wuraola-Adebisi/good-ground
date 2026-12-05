@@ -21,6 +21,9 @@ export function validateBackupPayload(value: unknown): string | null {
     if (property.monthlyBudget !== undefined && (typeof property.monthlyBudget !== 'number' || !Number.isFinite(property.monthlyBudget) || property.monthlyBudget <= 0)) return 'A property has an invalid monthly housing budget.';
     if (!validDuration(property.rentDuration) || (property.rentDuration === 'custom' && (typeof property.rentPeriodMonths !== 'number' || !Number.isInteger(property.rentPeriodMonths) || property.rentPeriodMonths < 1 || property.rentPeriodMonths > 120)) || !validDate(property.inspectionDate) || !validTimestamp(property.createdAt) || !validTimestamp(property.updatedAt)) return 'A property has an invalid rent period or date.';
     if (!isText(property.notes)) return 'A property notes field is invalid.';
+    for (const key of ['listingSource','listingUrl','contactName','contactPhone']) if (property[key] !== undefined && !isText(property[key])) return 'A property source or contact field is invalid.';
+    if (property.listingSource && property.listingSource.length > 100 || property.listingUrl && (property.listingUrl.length > 500 || !/^https?:\/\//i.test(property.listingUrl)) || property.contactName && property.contactName.length > 100 || property.contactPhone && property.contactPhone.length > 40) return 'A property source or contact field exceeds its allowed length.';
+    if (property.decisionStatus !== undefined && !['considering','viewed','shortlisted','ruled_out','secured'].includes(String(property.decisionStatus))) return 'A property decision status is invalid.';
   }
   if (value.details.length !== properties.length || !value.details.every(isRecord)) return 'The backup is missing property details or contains unexpected detail records.';
   const detailsIds = value.details.map(detail => detail.id);
