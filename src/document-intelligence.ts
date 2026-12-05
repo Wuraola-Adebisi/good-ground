@@ -1,25 +1,25 @@
 import type { DocumentTermCategory, DocumentTermFinding } from './types';
 
 const rules: Array<{ category: DocumentTermCategory; pattern: RegExp }> = [
-  { category: 'rent', pattern: /\\b(?:rent|rental amount|monthly rent|annual rent)\\b/i },
-  { category: 'deposit', pattern: /\\b(?:caution deposit|security deposit|damage deposit|refundable deposit|deposit)\\b/i },
-  { category: 'fee', pattern: /\\b(?:agency fee|legal fee|agreement fee|service charge|management fee|commission|non-refundable|administrative fee)\\b/i },
-  { category: 'payment_date', pattern: /\\b(?:payable|due date|payment date|on or before|in advance|within \\d+ days|payment shall be made)\\b/i },
-  { category: 'obligation', pattern: /\\b(?:shall|must|required to|responsible for|undertake|is obliged to)\\b/i },
-  { category: 'restriction', pattern: /\\b(?:must not|shall not|not permitted|prohibited|no pets|subletting|sublet|alterations)\\b/i },
-  { category: 'notice', pattern: /\\b(?:notice period|days'? notice|weeks'? notice|months'? notice|termination|terminate|renewal|vacate)\\b/i },
-  { category: 'maintenance', pattern: /\\b(?:repair|maintenance|maintain|plumbing|electrical works|structural)\\b/i },
+  { category: 'rent', pattern: /\b(?:rent|rental amount|monthly rent|annual rent)\b/i },
+  { category: 'deposit', pattern: /\b(?:caution deposit|security deposit|damage deposit|refundable deposit|deposit)\b/i },
+  { category: 'fee', pattern: /\b(?:agency fee|legal fee|agreement fee|service charge|management fee|commission|non-refundable|administrative fee)\b/i },
+  { category: 'payment_date', pattern: /\b(?:payable|due date|payment date|on or before|in advance|within \d+ days|payment shall be made)\b/i },
+  { category: 'obligation', pattern: /\b(?:shall|must|required to|responsible for|undertake|is obliged to)\b/i },
+  { category: 'restriction', pattern: /\b(?:must not|shall not|not permitted|prohibited|no pets|subletting|sublet|alterations)\b/i },
+  { category: 'notice', pattern: /\b(?:notice period|days'? notice|weeks'? notice|months'? notice|termination|terminate|renewal|vacate)\b/i },
+  { category: 'maintenance', pattern: /\b(?:repair|maintenance|maintain|plumbing|electrical works|structural)\b/i },
 ];
 
 export function extractDocumentTerms(text: string, extractedAt = new Date().toISOString()) {
-  const normalised = text.replace(/\\r\\n?/g, '\\n');
+  const normalised = text.replace(/\r\n?/g, '\n');
   const maxCharacters = 250_000;
   const truncated = normalised.length > maxCharacters;
   const source = truncated ? normalised.slice(0, maxCharacters) : normalised;
   const findings: DocumentTermFinding[] = [];
   const seen = new Set<string>();
-  source.split('\\n').forEach((rawLine, index) => {
-    const excerpt = rawLine.trim().replace(/\\s+/g, ' ');
+  source.split('\n').forEach((rawLine, index) => {
+    const excerpt = rawLine.trim().replace(/\s+/g, ' ');
     if (!excerpt || excerpt.length < 5) return;
     for (const rule of rules) {
       if (!rule.pattern.test(excerpt)) continue;
