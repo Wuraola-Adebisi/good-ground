@@ -169,3 +169,11 @@ test('affordability compares monthly housing costs against a positive budget', (
   assert.equal(assessAffordability(200000, 0), null);
   assert.equal(assessAffordability(-1, 200000), null);
 });
+
+test('backup validator preserves valid monthly housing budgets and rejects invalid values', () => {
+  const payload = backup();
+  payload.properties[0].monthlyBudget = 200000;
+  assert.equal(validateBackupPayload(payload), null);
+  payload.properties[0].monthlyBudget = 0;
+  assert.match(validateBackupPayload(payload), /invalid monthly housing budget/);
+});
