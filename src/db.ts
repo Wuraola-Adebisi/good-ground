@@ -7,7 +7,7 @@ interface RentDB extends DBSchema {
   notes: { key: string; value: InspectionNote; indexes: { 'by-property': string } };
   photos: { key: string; value: InspectionPhoto; indexes: { 'by-property': string } };
 }
-const DB_NAME = 'before-you-rent';
+const DB_NAME = 'good-ground';
 export const dbPromise = openDB<RentDB>(DB_NAME, 2, {
   upgrade(db) {
     if (!db.objectStoreNames.contains('properties')) { const properties = db.createObjectStore('properties', { keyPath: 'id' }); properties.createIndex('by-updated', 'updatedAt'); }
