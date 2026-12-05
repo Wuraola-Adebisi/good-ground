@@ -14,7 +14,7 @@ It starts with the practical work renters need to do before committing: recordin
 
 ## Current foundation
 
-The current codebase is the first Good Ground foundation, carried forward from Before You Rent. It includes guided property checks, property records, cost breakdowns, notes, photo evidence, follow-up questions, tailored checks, comparison, local data storage, export/import, and optional cloud backup infrastructure.
+The current codebase is the first Good Ground foundation, carried forward from Before You Rent. It includes guided property checks, property records, cost breakdowns, notes, photo evidence, follow-up questions, tailored checks, comparison, monthly housing budget checks, local data storage, export/import, and optional cloud backup infrastructure.
 
 ## Stack
 
