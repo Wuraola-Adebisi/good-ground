@@ -17,7 +17,6 @@ import { useState } from "react";
 import { CHECKLIST } from "./types";
 
 type Props = { path: string };
-const email: string | null = null;
 
 function Brand() {
   return (
@@ -26,7 +25,7 @@ function Brand() {
         <House size={20} />
       </span>
       <span>
-        Before you <b>rent.</b>
+        <b>Good Ground</b>
       </span>
     </a>
   );
@@ -82,7 +81,7 @@ function SiteFooter() {
             <b>Explore</b>
             <a href="/#how-it-works">How it works</a>
             <a href="/inspection-checklist">Inspection checklist</a>
-            <a href="/app?start=property">Start an inspection</a>
+            <a href="/app?start=property">Open your workspace</a>
           </div>
           <div>
             <b>Information</b>
@@ -693,7 +692,7 @@ function LegalPage({ path }: { path: string }) {
         <a className="legal-back" href="/">
           <ArrowRight size={15} /> Back to home
         </a>
-        <span className="section-eyebrow">BEFORE YOU RENT</span>
+        <span className="section-eyebrow">GOOD GROUND</span>
         <h1>{title}</h1>
         <p className="legal-updated">Last updated: 11 October 2026</p>
         {privacy ? (
