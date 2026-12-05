@@ -1,11 +1,10 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Transform: AWS::Serverless-2016-10-31
-Description: Optional, authenticated cloud backup for Before you rent. Does not deploy the frontend.
+Description: Optional, authenticated cloud backup for Good Ground. Does not deploy the frontend.
 
 Parameters:
   AppOrigin:
     Type: String
-    Default: https://usebeforeyourent.com
     Description: Exact HTTPS origin allowed to call the API and upload backups.
 
 Globals:
@@ -73,7 +72,7 @@ Resources:
   RentalBackupUserPoolClient:
     Type: AWS::Cognito::UserPoolClient
     Properties:
-      ClientName: before-you-rent-web
+      ClientName: good-ground-web
       UserPoolId: !Ref RentalBackupUserPool
       GenerateSecret: false
       PreventUserExistenceErrors: ENABLED
