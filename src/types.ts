@@ -2,6 +2,8 @@ export type CheckStatus = 'okay' | 'concern' | 'not_checked' | 'not_applicable';
 export type CostKind = 'upfront' | 'recurring';
 export type PropertyRecord = {
   id: string; name: string; address: string; propertyType: string; bedrooms: number;
+  listingSource?: string; listingUrl?: string; contactName?: string; contactPhone?: string;
+  decisionStatus?: 'considering' | 'viewed' | 'shortlisted' | 'ruled_out' | 'secured';
   rentAmount: number; monthlyBudget?: number; rentDuration: 'year' | 'month' | 'quarter' | 'half_year' | 'custom'; rentPeriodMonths?: number; inspectionDate: string;
   createdAt: string; updatedAt: string; notes: string; personalisedChecklist?: PersonalisedCheck[];
 };
