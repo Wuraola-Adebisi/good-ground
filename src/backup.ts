@@ -57,7 +57,15 @@ export function validateBackupPayload(value: unknown): string | null {
     for (const item of evidence) {
       if (!isText(item.id) || item.propertyId !== id || !['document','link','note'].includes(String(item.kind)) || !isText(item.name) || !item.name.trim() || item.name.length > 120 || !isText(item.description) || item.description.length > 1000 || !isText(item.source) || item.source.length > 160 || !validDate(item.capturedAt)) return 'An evidence record is invalid or belongs to another property.';
       if (item.kind === 'link' && (!isText(item.url) || item.url.length > 2000 || !validHttpUrl(item.url))) return 'An evidence link is invalid.';
-      if (item.kind === 'document' && (!isText(item.mimeType) || !isText(item.blob) || !/^data:[^;]+;base64,[A-Za-z0-9+/]*={0,2}$/.test(item.blob))) return 'An attached evidence document is invalid.';
+      if (item.kind === 'document' && (!isText(item.mimeType) || !['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'].includes(item.mimeType) && !item.mimeType.startsWith('image/') || !isText(item.blob) || !new RegExp('^data:'+item.mimeType.replace(/[.*+?^${}()|[\\]\\\\]/g,'\\\\if (item.kind === 'document' && (!isText(item.mimeType) || !isText(item.blob) || !/^data:[^;]+;base64,[A-Za-z0-9+/]*={0,2}$/.test(item.blob))) return 'An attached evidence document is invalid.';')+';base64,[A-Za-z0-9+/]*={0,2}
+      if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
+      seenEvidence.push(item.id as string);
+    }
+  }
+  if (!unique(seenCosts) || !unique(seenNotes) || !unique(seenPhotos) || !unique(seenEvidence)) return 'The backup contains duplicate cost, question, photo, or evidence IDs.';
+  return null;
+}
+).test(item.blob))) return 'An attached evidence document is invalid.';
       if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
       seenEvidence.push(item.id as string);
     }
