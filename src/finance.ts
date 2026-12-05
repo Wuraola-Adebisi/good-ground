@@ -31,3 +31,24 @@ export function summarizeCosts(property: PropertyRecord | null, costs: PropertyC
   const rentDueNow = property.rentAmount;
   return { rentMonthly, rentDueNow, upfrontTotal, refundableUpfront, nonRefundableUpfront, recurringMonthly, cashDueAtStart: rentDueNow + upfrontTotal, monthlyEquivalentTotal: rentMonthly + recurringMonthly };
 }
+
+export type AffordabilityAssessment = {
+  monthlyCost: number;
+  monthlyBudget: number;
+  remaining: number;
+  ratio: number;
+  status: 'within_budget' | 'over_budget';
+};
+
+export function assessAffordability(monthlyCost: number, monthlyBudget?: number): AffordabilityAssessment | null {
+  if (!Number.isFinite(monthlyCost) || monthlyCost < 0 || !Number.isFinite(monthlyBudget) || Number(monthlyBudget) <= 0) return null;
+  const budget = Number(monthlyBudget);
+  const remaining = budget - monthlyCost;
+  return {
+    monthlyCost,
+    monthlyBudget: budget,
+    remaining,
+    ratio: monthlyCost / budget,
+    status: remaining >= 0 ? 'within_budget' : 'over_budget',
+  };
+}
