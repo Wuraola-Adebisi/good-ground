@@ -53,7 +53,7 @@ export async function importBackupData(
   details: Array<{ id: string; answers: InspectionAnswer[]; costs: PropertyCost[]; notes: InspectionNote[]; photos: InspectionPhoto[]; evidence?: EvidenceRecord[] }>,
 ) {
   const db = await dbPromise;
-  const tx = db.transaction(['properties', 'answers', 'costs', 'notes', 'photos'], 'readwrite');
+  const tx = db.transaction(['properties', 'answers', 'costs', 'notes', 'photos', 'evidence'], 'readwrite');
   const completion = tx.done.then(
     () => ({ ok: true as const }),
     error => ({ ok: false as const, error }),
