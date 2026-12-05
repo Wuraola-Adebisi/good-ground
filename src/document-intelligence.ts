@@ -47,3 +47,19 @@ export function findingsForPdfPage(text: string, pageNumber: number, extractedAt
     matchType: fromOcr ? 'ocr_keyword_match' as const : 'keyword_match' as const,
   }));
 }
+
+const categoryOrder: DocumentTermCategory[] = [
+  'rent', 'deposit', 'fee', 'payment_date', 'obligation', 'restriction', 'notice', 'maintenance',
+];
+
+export function groupDocumentFindings(findings: DocumentTermFinding[]): Array<[DocumentTermCategory, DocumentTermFinding[]]> {
+  const grouped = new Map<DocumentTermCategory, DocumentTermFinding[]>();
+  for (const finding of findings) {
+    const matches = grouped.get(finding.category) ?? [];
+    matches.push(finding);
+    grouped.set(finding.category, matches);
+  }
+  return categoryOrder
+    .filter(category => grouped.has(category))
+    .map(category => [category, grouped.get(category)!]);
+}
