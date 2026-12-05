@@ -7,7 +7,7 @@ const isText = (value: unknown): value is string => typeof value === 'string';
 const validDate = (value: unknown) => { if (!isText(value) || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false; const date = new Date(value + 'T00:00:00.000Z'); return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value; };
 const validTimestamp = (value: unknown) => isText(value) && !Number.isNaN(Date.parse(value));
 const validDuration = (value: unknown) => ['month', 'quarter', 'half_year', 'year', 'custom'].includes(String(value));
-const unique = (values: string[]) => new Set(values).size === values.length;
+const unique = <T,>(values: T[]) => new Set(values).size === values.length;
 const validHttpUrl = (value: unknown) => { if (!isText(value)) return false; try { const parsed = new URL(value); return parsed.protocol === 'http:' || parsed.protocol === 'https:'; } catch { return false; } };
 const validEvidenceAttachment = (mime: unknown, blob: unknown) => { if (!isText(mime) || !isText(blob)) return false; const allowed = ['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'].includes(mime) || mime.startsWith('image/'); if (!allowed) return false; const prefix = 'data:'+mime+';base64,'; return blob.startsWith(prefix) && /^[A-Za-z0-9+/]*={0,2}$/.test(blob.slice(prefix.length)); };
 const validDocumentExtraction = (value: unknown) => {
