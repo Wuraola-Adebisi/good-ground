@@ -10,7 +10,7 @@ const validDuration = (value: unknown) => ['month', 'quarter', 'half_year', 'yea
 const unique = (values: string[]) => new Set(values).size === values.length;
 
 export function validateBackupPayload(value: unknown): string | null {
-  if (!isRecord(value) || value.schemaVersion !== 1 || !Array.isArray(value.properties) || !Array.isArray(value.details)) return 'This is not a supported Before You Rent backup.';
+  if (!isRecord(value) || value.schemaVersion !== 1 || !Array.isArray(value.properties) || !Array.isArray(value.details)) return 'This is not a supported Good Ground backup.';
   const properties = value.properties;
   if (!properties.every(isRecord)) return 'The backup contains an invalid property record.';
   const propertyIds = properties.map(p => p.id);
