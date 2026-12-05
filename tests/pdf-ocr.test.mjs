@@ -55,3 +55,27 @@ test('backup validation rejects OCR findings without a matching OCR page', () =>
   payload.details[0].evidence[0].extraction.ocrPages = [2];
   assert.notEqual(validateBackupPayload(payload), null);
 });
+
+import { groupDocumentFindings } from '../src/document-intelligence.ts';
+
+test('document findings group by topic without changing their source references', () => {
+  const findings = [
+    ...findingsForPdfPage('The rent is payable monthly.', 1, '2026-12-05T12:00:00.000Z'),
+    ...findingsForPdfPage('The refundable deposit is due before move-in.', 2, '2026-12-05T12:00:00.000Z'),
+    ...findingsForPdfPage('The tenant shall keep the property clean.', 3, '2026-12-05T12:00:00.000Z'),
+    ...findingsForPdfPage('The landlord shall carry out repairs.', 4, '2026-12-05T12:00:00.000Z'),
+  ];
+  const groups = groupDocumentFindings(findings);
+  assert.deepEqual(groups.map(([category]) => category), ['rent', 'deposit', 'obligation', 'maintenance']);
+  const flattened = groups.flatMap(([, entries]) => entries);
+  assert.deepEqual(flattened.map(entry => entry.id).sort(), findings.map(entry => entry.id).sort());
+  assert.deepEqual(flattened.map(entry => entry.sourceReference.page).sort((a,b) => a-b), [1,2,3,4]);
+});
+
+test('document finding groups omit empty topics and keep stable topic order', () => {
+  const findings = [
+    ...findingsForPdfPage('The tenant must not sublet the property.', 5, '2026-12-05T12:00:00.000Z'),
+    ...findingsForPdfPage('The tenant must give three months notice.', 6, '2026-12-05T12:00:00.000Z'),
+  ];
+  assert.deepEqual(groupDocumentFindings(findings).map(([category]) => category), ['restriction', 'notice']);
+});
