@@ -9,7 +9,7 @@ const config: CloudConfig = {
   region: import.meta.env.VITE_AWS_REGION ?? '',
   userPoolId: import.meta.env.VITE_COGNITO_USER_POOL_ID ?? '',
   clientId: import.meta.env.VITE_COGNITO_CLIENT_ID ?? '',
-  apiUrl: (import.meta.env.VITE_RENT_API_URL ?? '').replace(/\/$/, ''),
+  apiUrl: (import.meta.env.VITE_GOOD_GROUND_API_URL ?? '').replace(/\/$/, ''),
 };
 const configured = Boolean(config.region && config.userPoolId && config.clientId && config.apiUrl);
 const tokenKey = 'byr-cloud-session';
@@ -204,7 +204,7 @@ export default function CloudBackupPanel() {
     <span className="settings-icon"><Cloud size={22}/></span>
     <h2>Optional cloud backup</h2>
     <p>Your property details, checklist answers, notes and photos are saved in this browser. You can create an account to keep a backup and restore it on another device. Backups update only when you choose to save one; they are not updated automatically. Deleting your account backup does not delete the copy on this device.</p>
-    {!configured ? <div className="cloud-config-notice"><b>Cloud backup isn’t available yet.</b><p>You can keep using Before You Rent and download a backup to keep a separate copy of your records. Cloud backup will become available after setup and testing are complete.</p></div> : !signedIn ? <>
+    {!configured ? <div className="cloud-config-notice"><b>Cloud backup isn’t available yet.</b><p>You can keep using Good Ground and download a backup to keep a separate copy of your records. Cloud backup will become available after setup and testing are complete.</p></div> : !signedIn ? <>
       <div className="cloud-privacy-note"><LockKeyhole size={17}/><span>Your backup is tied to your account and stored privately with encryption.</span></div>
       <form className="cloud-auth-form" onSubmit={submitAuth}>
         <label>Email address<input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} maxLength={254}/></label>
