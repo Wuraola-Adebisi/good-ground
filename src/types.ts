@@ -21,3 +21,19 @@ export const CHECKLIST = [
 export type InspectionPhoto = { id: string; propertyId: string; name: string; mimeType: string; blob: Blob; caption: string; createdAt: string; includeInReport?: boolean };
 
 export type EvidenceRecord = { id: string; propertyId: string; kind: 'document' | 'link' | 'note'; name: string; description: string; source: string; capturedAt: string; url?: string; mimeType?: string; blob?: Blob; };
+
+export type DocumentTermCategory = 'rent' | 'deposit' | 'fee' | 'payment_date' | 'obligation' | 'restriction' | 'notice' | 'maintenance';
+export type DocumentTermFinding = {
+  id: string;
+  category: DocumentTermCategory;
+  excerpt: string;
+  sourceReference: { kind: 'line'; startLine: number; endLine: number };
+  matchType: 'keyword_match';
+};
+export type DocumentExtraction = {
+  version: 1;
+  extractedAt: string;
+  sourceMimeType: 'text/plain';
+  truncated: boolean;
+  findings: DocumentTermFinding[];
+};
