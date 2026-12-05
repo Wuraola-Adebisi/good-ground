@@ -269,3 +269,27 @@ test('evidence storage preserves extracted document terms', async () => {
   assert.equal(restored.extraction.findings[0].category, 'rent');
   assert.equal(restored.extraction.findings[0].sourceReference.startLine, 1);
 });
+
+
+test('PDF evidence extraction backups preserve positive page references', () => {
+  const payload = backup();
+  payload.details[0].evidence = [{
+    id: 'e1', propertyId: 'p1', kind: 'document', name: 'Tenancy agreement', description: '', source: 'Agent', capturedAt: '2026-10-10',
+    mimeType: 'application/pdf', blob: 'data:application/pdf;base64,JVBERi0xLjQK',
+    extraction: { version: 1, extractedAt: '2026-10-10T10:00:00.000Z', sourceMimeType: 'application/pdf', truncated: false, noText: false, findings: [{ id: 'page-1:rent:0', category: 'rent', excerpt: 'Rent is due before the first day of each month.', sourceReference: { kind: 'page', page: 1 }, matchType: 'keyword_match' }] },
+  }];
+  assert.equal(validateBackupPayload(payload), null);
+});
+
+test('PDF evidence extraction backups reject invalid page references and mismatched MIME types', () => {
+  const payload = backup();
+  payload.details[0].evidence = [{
+    id: 'e1', propertyId: 'p1', kind: 'document', name: 'Tenancy agreement', description: '', source: 'Agent', capturedAt: '2026-10-10',
+    mimeType: 'application/pdf', blob: 'data:application/pdf;base64,JVBERi0xLjQK',
+    extraction: { version: 1, extractedAt: '2026-10-10T10:00:00.000Z', sourceMimeType: 'application/pdf', truncated: false, findings: [{ id: 'page-0:rent:0', category: 'rent', excerpt: 'Rent is due.', sourceReference: { kind: 'page', page: 0 }, matchType: 'keyword_match' }] },
+  }];
+  assert.notEqual(validateBackupPayload(payload), null);
+  payload.details[0].evidence[0].extraction.findings[0].sourceReference.page = 1;
+  payload.details[0].evidence[0].extraction.sourceMimeType = 'text/plain';
+  assert.notEqual(validateBackupPayload(payload), null);
+});
