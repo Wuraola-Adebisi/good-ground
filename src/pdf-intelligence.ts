@@ -11,7 +11,7 @@ export async function extractPdfTerms(blob: Blob, extractedAt = new Date().toISO
     throw new Error('This file does not have a valid PDF header.');
   }
 
-  const loadingTask = getDocument({ data, isEvalSupported: false, useSystemFonts: true });
+  const loadingTask = getDocument({ data, useSystemFonts: true });
   let pdfDocument: Awaited<typeof loadingTask.promise> | undefined;
   try {
     pdfDocument = await loadingTask.promise;
@@ -65,7 +65,6 @@ export async function extractPdfTerms(blob: Blob, extractedAt = new Date().toISO
       findings,
     };
   } finally {
-    if (pdfDocument) await pdfDocument.destroy();
-    else await loadingTask.destroy();
+    await loadingTask.destroy();
   }
 }
