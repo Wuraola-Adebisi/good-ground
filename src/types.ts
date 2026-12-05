@@ -20,7 +20,7 @@ export const CHECKLIST = [
 
 export type InspectionPhoto = { id: string; propertyId: string; name: string; mimeType: string; blob: Blob; caption: string; createdAt: string; includeInReport?: boolean };
 
-export type EvidenceRecord = { id: string; propertyId: string; kind: 'document' | 'link' | 'note'; name: string; description: string; source: string; capturedAt: string; url?: string; mimeType?: string; blob?: Blob; };
+export type EvidenceRecord = { id: string; propertyId: string; kind: 'document' | 'link' | 'note'; name: string; description: string; source: string; capturedAt: string; url?: string; mimeType?: string; blob?: Blob; extraction?: DocumentExtraction; };
 
 export type DocumentTermCategory = 'rent' | 'deposit' | 'fee' | 'payment_date' | 'obligation' | 'restriction' | 'notice' | 'maintenance';
 export type DocumentTermFinding = {
