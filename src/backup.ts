@@ -65,7 +65,7 @@ export function validateBackupPayload(value: unknown): string | null {
       if (item.kind === 'link' && (!isText(item.url) || item.url.length > 2000 || !validHttpUrl(item.url))) return 'An evidence link is invalid.';
       if (item.kind === 'document' && !validEvidenceAttachment(item.mimeType, item.blob)) return 'An attached evidence document is invalid.';
       if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined || item.extraction !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
-      if (item.extraction !== undefined && (item.extraction.sourceMimeType !== item.mimeType || !validDocumentExtraction(item.extraction))) return 'A document extraction record is invalid.';
+      if (item.extraction !== undefined && (!isRecord(item.extraction) || item.extraction.sourceMimeType !== item.mimeType || !validDocumentExtraction(item.extraction))) return 'A document extraction record is invalid.';
       seenEvidence.push(item.id as string);
     }
   }
