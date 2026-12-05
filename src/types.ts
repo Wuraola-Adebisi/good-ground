@@ -27,13 +27,14 @@ export type DocumentTermFinding = {
   id: string;
   category: DocumentTermCategory;
   excerpt: string;
-  sourceReference: { kind: 'line'; startLine: number; endLine: number };
+  sourceReference: { kind: 'line'; startLine: number; endLine: number } | { kind: 'page'; page: number };
   matchType: 'keyword_match';
 };
 export type DocumentExtraction = {
   version: 1;
   extractedAt: string;
-  sourceMimeType: 'text/plain';
+  sourceMimeType: 'text/plain' | 'application/pdf';
   truncated: boolean;
+  noText?: boolean;
   findings: DocumentTermFinding[];
 };
