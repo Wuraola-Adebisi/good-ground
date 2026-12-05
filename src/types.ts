@@ -28,7 +28,7 @@ export type DocumentTermFinding = {
   category: DocumentTermCategory;
   excerpt: string;
   sourceReference: { kind: 'line'; startLine: number; endLine: number } | { kind: 'page'; page: number };
-  matchType: 'keyword_match';
+  matchType: 'keyword_match' | 'ocr_keyword_match';
 };
 export type DocumentExtraction = {
   version: 1;
@@ -36,5 +36,6 @@ export type DocumentExtraction = {
   sourceMimeType: 'text/plain' | 'application/pdf';
   truncated: boolean;
   noText?: boolean;
+  ocrPages?: number[];
   findings: DocumentTermFinding[];
 };
