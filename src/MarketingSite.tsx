@@ -812,9 +812,7 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <div className="contact-cta">
               <a className="site-button site-button-primary" href="/app?start=property">Open your workspace <ArrowRight size={17} /></a>
-              <a className="site-text-link" href="/app?start=property">
-                Open your workspace <ArrowRight size={16} />
-              </a>
+              
             </div>
           </>
         )}
