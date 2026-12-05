@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { rentMonthlyEquivalent, rentPeriodMonths, rentPeriodLabel, summarizeCosts } from '../src/finance.ts';
+import { rentMonthlyEquivalent, rentPeriodMonths, rentPeriodLabel, summarizeCosts, assessAffordability } from '../src/finance.ts';
 import { isBackupFileSizeAllowed, MAX_BACKUP_BYTES, validateBackupPayload } from '../src/backup.ts';
 import 'fake-indexeddb/auto';
 const database = await import('../src/db.ts');
@@ -148,4 +148,24 @@ test('backup validator accepts a valid photo and rejects duplicate photo IDs', (
   assert.equal(validateBackupPayload(payload), null);
   payload.details[0].photos.push({...photo,propertyId:'p1'});
   assert.match(validateBackupPayload(payload), /duplicate cost, question, or photo IDs/);
+});
+
+test('affordability compares monthly housing costs against a positive budget', () => {
+  assert.deepEqual(assessAffordability(165000, 200000), {
+    monthlyCost: 165000,
+    monthlyBudget: 200000,
+    remaining: 35000,
+    ratio: 0.825,
+    status: 'within_budget',
+  });
+  assert.deepEqual(assessAffordability(220000, 200000), {
+    monthlyCost: 220000,
+    monthlyBudget: 200000,
+    remaining: -20000,
+    ratio: 1.1,
+    status: 'over_budget',
+  });
+  assert.equal(assessAffordability(200000, undefined), null);
+  assert.equal(assessAffordability(200000, 0), null);
+  assert.equal(assessAffordability(-1, 200000), null);
 });
