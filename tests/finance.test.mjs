@@ -147,7 +147,7 @@ test('backup validator accepts a valid photo and rejects duplicate photo IDs', (
   payload.details[0].photos.push(photo);
   assert.equal(validateBackupPayload(payload), null);
   payload.details[0].photos.push({...photo,propertyId:'p1'});
-  assert.match(validateBackupPayload(payload), /duplicate cost, question, or photo IDs/);
+  assert.match(validateBackupPayload(payload), /duplicate cost, question, photo, or evidence IDs/);
 });
 
 test('affordability compares monthly housing costs against a positive budget', () => {
@@ -201,7 +201,7 @@ test('backup validator accepts evidence records and rejects unsafe external link
   assert.match(validateBackupPayload(payload), /evidence link is invalid/);
   payload.details[0].evidence[0].url = 'https://example.com/listing';
   payload.details[0].evidence.push({...payload.details[0].evidence[2], id:'e3'});
-  assert.match(validateBackupPayload(payload), /duplicate cost, question, or photo IDs/);
+  assert.match(validateBackupPayload(payload), /duplicate cost, question, photo, or evidence IDs/);
 });
 
 test('evidence records are persisted and removed with their property', async () => {
