@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc"><title id="title">Before you rent</title><desc id="desc">Inspect a rental, understand the costs, and compare your options before you commit.</desc><rect width="1200" height="630" fill="#f7f6f2"/><circle cx="1000" cy="140" r="180" fill="#f4dca4"/><path d="M720 630V395l200-160 200 160v235Z" fill="#e8eddf"/><path d="M770 400 920 280l150 120" fill="none" stroke="#b66f4e" stroke-width="32" stroke-linejoin="round"/><path d="M810 398v190h220V398" fill="#fbf4e7"/><rect x="842" y="430" width="54" height="60" rx="3" fill="#c1d5d5" stroke="#fff" stroke-width="9"/><rect x="943" y="430" width="54" height="60" rx="3" fill="#c1d5d5" stroke="#fff" stroke-width="9"/><rect x="892" y="512" width="58" height="76" fill="#759078"/><rect x="64" y="66" width="60" height="60" rx="17" fill="#294d3b"/><path d="M78 96 94 82l16 14v18H99v-12h-10v12H78Z" fill="#d5f08b"/><text x="150" y="106" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#294d3b">BEFORE YOU RENT</text><text x="64" y="245" font-family="Arial,sans-serif" font-size="66" font-weight="700" letter-spacing="-2" fill="#20231f">Look a little closer.</text><text x="68" y="315" font-family="Arial,sans-serif" font-size="28" fill="#555e51">Inspect the property. Understand the costs.</text><text x="68" y="357" font-family="Arial,sans-serif" font-size="28" fill="#555e51">Compare your options before you commit.</text><rect x="64" y="420" width="290" height="62" rx="12" fill="#294d3b"/><text x="91" y="460" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">A better-informed move</text><text x="66" y="575" font-family="Arial,sans-serif" font-size="18" fill="#777b73">A practical rental viewing companion for Nigeria</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Good Ground</title>
+  <desc id="desc">Make a better move with clearer information about the places you are considering.</desc>
+  <rect width="1200" height="630" fill="#F7F4EA"/>
+  <circle cx="1010" cy="150" r="185" fill="#E7EBDD"/>
+  <path d="M680 630V400l225-170 225 170v230Z" fill="#D9E1D2"/>
+  <path d="M755 402 905 285l150 117" fill="none" stroke="#C47D60" stroke-width="30" stroke-linejoin="round"/>
+  <path d="M795 400v190h220V400" fill="#F0E9D9"/>
+  <rect x="830" y="430" width="58" height="62" rx="3" fill="#A8B49A" stroke="#fff" stroke-width="9"/>
+  <rect x="930" y="430" width="58" height="62" rx="3" fill="#A8B49A" stroke="#fff" stroke-width="9"/>
+  <rect x="880" y="510" width="62" height="80" fill="#506B56"/>
+  <rect x="64" y="66" width="60" height="60" rx="17" fill="#344B3B"/>
+  <path d="M78 96 94 82l16 14v18H99v-12h-10v12H78Z" fill="#A8B49A"/>
+  <text x="150" y="106" font-family="Arial,sans-serif" font-size="30" font-weight="700" fill="#344B3B">GOOD GROUND</text>
+  <text x="64" y="245" font-family="Arial,sans-serif" font-size="68" font-weight="700" letter-spacing="-2" fill="#292D29">Make a better move.</text>
+  <text x="68" y="315" font-family="Arial,sans-serif" font-size="27" fill="#555e51">Understand the costs. Keep the evidence.</text>
+  <text x="68" y="357" font-family="Arial,sans-serif" font-size="27" fill="#555e51">Compare your options with a clearer picture.</text>
+  <rect x="64" y="420" width="290" height="62" rx="12" fill="#344B3B"/>
+  <text x="91" y="460" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#ffffff">Know before you move</text>
+  <text x="66" y="575" font-family="Arial,sans-serif" font-size="18" fill="#777b73">Housing decisions, made clearer</text>
+</svg>
