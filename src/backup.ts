@@ -66,11 +66,3 @@ export function validateBackupPayload(value: unknown): string | null {
   if (!unique(seenCosts) || !unique(seenNotes) || !unique(seenPhotos) || !unique(seenEvidence)) return 'The backup contains duplicate cost, question, photo, or evidence IDs.';
   return null;
 }
-).test(item.blob))) return 'An attached evidence document is invalid.';
-      if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
-      seenEvidence.push(item.id as string);
-    }
-  }
-  if (!unique(seenCosts) || !unique(seenNotes) || !unique(seenPhotos) || !unique(seenEvidence)) return 'The backup contains duplicate cost, question, or photo IDs.';
-  return null;
-}
