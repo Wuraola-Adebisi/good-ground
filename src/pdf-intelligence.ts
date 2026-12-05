@@ -1,6 +1,7 @@
 import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { findingsForPdfPage } from './document-intelligence';
+import type { DocumentTermFinding } from './types';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
