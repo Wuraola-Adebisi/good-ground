@@ -1,6 +1,6 @@
 import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
-import { extractDocumentTerms } from './document-intelligence';
+import { findingsForPdfPage } from './document-intelligence';
 import type { DocumentTermFinding } from './types';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
@@ -27,15 +27,6 @@ const OCR_MAX_PAGES = 20;
 const OCR_MAX_PAGE_PIXELS = 12_000_000;
 const MAX_PAGES = 200;
 const MAX_CHARACTERS = 250_000;
-
-export function findingsForPdfPage(text: string, pageNumber: number, extractedAt: string, fromOcr = false): DocumentTermFinding[] {
-  return extractDocumentTerms(text, extractedAt).findings.map(finding => ({
-    ...finding,
-    id: 'page-' + pageNumber + ':' + (fromOcr ? 'ocr:' : '') + finding.id,
-    sourceReference: { kind: 'page' as const, page: pageNumber },
-    matchType: fromOcr ? 'ocr_keyword_match' as const : 'keyword_match' as const,
-  }));
-}
 
 async function createOcrWorker(onProgress?: (message: string) => void): Promise<OcrWorker> {
   onProgress?.('Loading the OCR engine…');
