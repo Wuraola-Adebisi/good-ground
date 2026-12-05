@@ -17,11 +17,11 @@ import { useState } from "react";
 import { CHECKLIST } from "./types";
 
 type Props = { path: string };
-const email = "hello@usebeforeyourent.com";
+const email: string | null = null;
 
 function Brand() {
   return (
-    <a className="site-brand" href="/" aria-label="Before you rent home">
+    <a className="site-brand" href="/" aria-label="Good Ground home">
       <span className="site-brand-mark">
         <House size={20} />
       </span>
@@ -59,7 +59,7 @@ function SiteHeader() {
             href="/app?start=property"
             onClick={() => setOpen(false)}
           >
-            Start an inspection <ArrowRight size={16} />
+            Open your workspace <ArrowRight size={16} />
           </a>
         </nav>
       </div>
@@ -93,8 +93,8 @@ function SiteFooter() {
         </div>
       </div>
       <div className="site-footer-bottom">
-        <span>© {new Date().getFullYear()} Before you rent</span>
-        <span>Made to help renters ask better questions.</span>
+        <span>© {new Date().getFullYear()} Good Ground</span>
+        <span>Make a better move.</span>
         <span className="site-footer-disclaimer">
           Not a property safety certification or legal service.
         </span>
@@ -110,10 +110,10 @@ function Landing() {
         <section className="hero-section">
           <div className="hero-copy">
             <span className="hero-eyebrow">
-              <span /> A smarter way to view a rental
+              <span /> Housing decisions, made clearer
             </span>
             <h1>
-              Before you rent,
+              Good Ground,
               <br />
               <em>look a little closer.</em>
             </h1>
@@ -127,7 +127,7 @@ function Landing() {
                 className="site-button site-button-primary"
                 href="/app?start=property"
               >
-                Start with a property <ArrowRight size={18} />
+                Add a property <ArrowRight size={18} />
               </a>
               <a className="site-text-link" href="#how-it-works">
                 See how it works <ArrowDown size={16} />
@@ -449,7 +449,7 @@ function Landing() {
           </div>
           <div className="faq-list">
             <details>
-              <summary>Does Before you rent find properties for me?</summary>
+              <summary>Does Good Ground find properties for me?</summary>
               <p>
                 No. It helps you assess and compare places you’ve already found.
                 It is not a property marketplace or agent directory.
@@ -699,7 +699,7 @@ function LegalPage({ path }: { path: string }) {
         {privacy ? (
           <>
             <p className="legal-lead">
-              This page explains how the current version of Before you rent
+              This page explains how the current version of Good Ground
               handles information you enter into the app.
             </p>
             <h2>Information you enter</h2>
@@ -756,13 +756,13 @@ function LegalPage({ path }: { path: string }) {
               plain-language description of how the app works, not legal advice
               and not a statement that the product meets any specific data
               protection law. For questions about this policy, contact{" "}
-              <a href={`mailto:${email}`}>{email}</a>.
+              the contact details published with the product.
             </p>
           </>
         ) : terms ? (
           <>
             <p className="legal-lead">
-              Before you rent is a decision-support tool for people considering
+              Good Ground is a decision-support tool for people considering
               residential rentals. By using it, you agree to these terms.
             </p>
             <h2>Informational use only</h2>
@@ -802,7 +802,7 @@ function LegalPage({ path }: { path: string }) {
             <h2>Contact</h2>
             <p>
               Questions about these terms can be sent to{" "}
-              <a href={`mailto:${email}`}>{email}</a>.
+              the contact details published with the product.
             </p>
           </>
         ) : (
@@ -813,17 +813,15 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <p>
               For product questions and feedback, email{" "}
-              <a href={`mailto:${email}`}>{email}</a>.
+              the contact details published with the product.
             </p>
             <p>
-              Before you rent is currently a decision-support tool. It does not
+              Good Ground helps you organise your own research and records. It does not
               provide property verification, legal advice, or professional
               building inspections.
             </p>
             <div className="contact-cta">
-              <a className="site-button site-button-primary" href={`mailto:${email}`}>
-                Send an email <ArrowRight size={17} />
-              </a>
+              <a className="site-button site-button-primary" href="/app?start=property">Open your workspace <ArrowRight size={17} /></a>
               <a className="site-text-link" href="/app?start=property">
                 Start an inspection <ArrowRight size={16} />
               </a>
