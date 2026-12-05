@@ -244,3 +244,28 @@ test('document term extraction handles empty input, normalises line endings and 
   const long = extractDocumentTerms('x'.repeat(250001));
   assert.equal(long.truncated, true);
 });
+
+
+test('backup validator accepts valid text extraction and rejects malformed source references', () => {
+  const payload = backup();
+  payload.details[0].evidence = [{
+    id:'e1', propertyId:'p1', kind:'document', name:'Tenancy terms.txt', description:'', source:'Agent', capturedAt:'2026-10-10',
+    mimeType:'text/plain', blob:'data:text/plain;base64,UmVudCBkdWU=',
+    extraction:{version:1,extractedAt:'2026-12-05T12:00:00.000Z',sourceMimeType:'text/plain',truncated:false,findings:[
+      {id:'rent:0',category:'rent',excerpt:'Rent is due monthly.',sourceReference:{kind:'line',startLine:1,endLine:1},matchType:'keyword_match'}
+    ]}
+  }];
+  assert.equal(validateBackupPayload(payload), null);
+  payload.details[0].evidence[0].extraction.findings[0].sourceReference.startLine = 0;
+  assert.match(validateBackupPayload(payload), /document extraction record is invalid/);
+});
+
+test('evidence storage preserves extracted document terms', async () => {
+  await database.deleteAllData();
+  const item = { id:'extract-1', propertyId:'extract-property', kind:'document', name:'Terms.txt', description:'', source:'Agent', capturedAt:'2026-10-10', mimeType:'text/plain', blob:new Blob(['Rent is due monthly.'],{type:'text/plain'}), extraction:{version:1,extractedAt:'2026-12-05T12:00:00.000Z',sourceMimeType:'text/plain',truncated:false,findings:[{id:'rent:0',category:'rent',excerpt:'Rent is due monthly.',sourceReference:{kind:'line',startLine:1,endLine:1},matchType:'keyword_match'}]} };
+  await database.saveProperty(property({id:'extract-property'}));
+  await database.saveEvidence(item);
+  const restored = (await database.getEvidence('extract-property'))[0];
+  assert.equal(restored.extraction.findings[0].category, 'rent');
+  assert.equal(restored.extraction.findings[0].sourceReference.startLine, 1);
+});
