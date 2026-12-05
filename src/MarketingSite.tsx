@@ -132,7 +132,10 @@ function Landing() {
                 <Check size={15} /> Guided property checks
               </span>
               <span>
-                <Check size={15} /> Costs in one place
+                <Check size={15} /> Full cost breakdown
+              </span>
+              <span>
+                <Check size={15} /> Monthly budget check
               </span>
               <span>
                 <Check size={15} /> Side-by-side comparison
@@ -462,9 +465,7 @@ function Landing() {
             <details>
               <summary>What costs can I record?</summary>
               <p>
-                You can record rent, one-off fees, refundable deposits, and
-                recurring charges so the upfront and ongoing costs are easier to
-                review.
+                You can record rent, one-off fees, refundable deposits, and recurring charges, then compare the monthly total with your housing budget.
               </p>
             </details>
             <details>
