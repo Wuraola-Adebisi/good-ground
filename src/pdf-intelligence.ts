@@ -1,6 +1,7 @@
 import { GlobalWorkerOptions, getDocument } from 'pdfjs-dist';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import { extractDocumentTerms } from './document-intelligence';
+import type { DocumentTermFinding } from './types';
 
 GlobalWorkerOptions.workerSrc = workerUrl;
 
@@ -11,20 +12,20 @@ export async function extractPdfTerms(blob: Blob, extractedAt = new Date().toISO
   }
 
   const loadingTask = getDocument({ data, isEvalSupported: false, useSystemFonts: true });
-  let document;
+  let pdfDocument: Awaited<typeof loadingTask.promise> | undefined;
   try {
-    document = await loadingTask.promise;
+    pdfDocument = await loadingTask.promise;
     const maxPages = 200;
     const maxCharacters = 250_000;
-    const pageLimit = Math.min(document.numPages, maxPages);
-    const findings = [];
+    const pageLimit = Math.min(pdfDocument.numPages, maxPages);
+    const findings: DocumentTermFinding[] = [];
     let charactersRead = 0;
-    let truncated = document.numPages > maxPages;
+    let truncated = pdfDocument.numPages > maxPages;
 
     for (let pageNumber = 1; pageNumber <= pageLimit && charactersRead < maxCharacters && findings.length < 200; pageNumber++) {
-      const page = await document.getPage(pageNumber);
+      const page = await pdfDocument.getPage(pageNumber);
       const content = await page.getTextContent();
-      const rows = new Map();
+      const rows = new Map<number, Array<{ x: number; text: string }>>();
       for (const item of content.items) {
         if (!('str' in item) || typeof item.str !== 'string' || !item.str.trim()) continue;
         const y = Array.isArray(item.transform) ? Math.round(item.transform[5] / 2) * 2 : 0;
@@ -56,15 +57,15 @@ export async function extractPdfTerms(blob: Blob, extractedAt = new Date().toISO
 
     const noText = findings.length === 0 && charactersRead === 0;
     return {
-      version: 1,
+      version: 1 as const,
       extractedAt,
-      sourceMimeType: 'application/pdf',
+      sourceMimeType: 'application/pdf' as const,
       truncated: truncated || charactersRead >= maxCharacters,
       noText,
       findings,
     };
   } finally {
-    if (document) await document.destroy();
+    if (pdfDocument) await pdfDocument.destroy();
     else await loadingTask.destroy();
   }
 }
