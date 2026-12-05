@@ -66,7 +66,7 @@ test('document findings group by topic without changing their source references'
     ...findingsForPdfPage('The landlord shall carry out repairs.', 4, '2026-12-05T12:00:00.000Z'),
   ];
   const groups = groupDocumentFindings(findings);
-  assert.deepEqual(groups.map(([category]) => category), ['rent', 'deposit', 'obligation', 'maintenance']);
+  assert.deepEqual(groups.map(([category]) => category), ['rent', 'deposit', 'payment_date', 'obligation', 'maintenance']);
   const flattened = groups.flatMap(([, entries]) => entries);
   assert.deepEqual(flattened.map(entry => entry.id).sort(), findings.map(entry => entry.id).sort());
   assert.deepEqual(flattened.map(entry => entry.sourceReference.page).sort((a,b) => a-b), [1,2,3,4]);
