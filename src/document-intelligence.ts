@@ -38,3 +38,12 @@ export function extractDocumentTerms(text: string, extractedAt = new Date().toIS
   }
   return { version: 1 as const, extractedAt, sourceMimeType: 'text/plain' as const, truncated, findings };
 }
+
+export function findingsForPdfPage(text: string, pageNumber: number, extractedAt: string, fromOcr = false): DocumentTermFinding[] {
+  return extractDocumentTerms(text, extractedAt).findings.map(finding => ({
+    ...finding,
+    id: 'page-' + pageNumber + ':' + (fromOcr ? 'ocr:' : '') + finding.id,
+    sourceReference: { kind: 'page' as const, page: pageNumber },
+    matchType: fromOcr ? 'ocr_keyword_match' as const : 'keyword_match' as const,
+  }));
+}
