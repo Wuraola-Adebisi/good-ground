@@ -28,12 +28,12 @@ export function validateBackupPayload(value: unknown): string | null {
   if (value.details.length !== properties.length || !value.details.every(isRecord)) return 'The backup is missing property details or contains unexpected detail records.';
   const detailsIds = value.details.map(detail => detail.id);
   if (!detailsIds.every(isText) || !unique(detailsIds as string[]) || (detailsIds as string[]).some(id => !(propertyIds as string[]).includes(id))) return 'The backup contains duplicate or unmatched property details.';
-  const seenCosts: string[] = [], seenNotes: string[] = [], seenPhotos: string[] = [];
+  const seenCosts: string[] = [], seenNotes: string[] = [], seenPhotos: string[] = [], seenEvidence: string[] = [];
   for (const detail of value.details) {
     const id = detail.id as string;
     for (const key of ['answers', 'costs', 'notes', 'photos']) if (!Array.isArray(detail[key])) return 'A property detail section is malformed: ' + key + '.';
-    const answers = detail.answers as AnyRecord[], costs = detail.costs as AnyRecord[], notes = detail.notes as AnyRecord[], photos = detail.photos as AnyRecord[];
-    if (!answers.every(isRecord) || !costs.every(isRecord) || !notes.every(isRecord) || !photos.every(isRecord)) return 'The backup contains a malformed checklist, cost, note, or photo record.';
+    const answers = detail.answers as AnyRecord[], costs = detail.costs as AnyRecord[], notes = detail.notes as AnyRecord[], photos = detail.photos as AnyRecord[], evidence = (Array.isArray(detail.evidence) ? detail.evidence : []) as AnyRecord[];
+    if (!answers.every(isRecord) || !costs.every(isRecord) || !notes.every(isRecord) || !photos.every(isRecord) || !evidence.every(isRecord)) return 'The backup contains a malformed checklist, cost, note, or photo record.';
     const seenAnswerIds: string[] = [];
     for (const answer of answers) {
       if (answer.propertyId !== id || !isText(answer.itemId) || !['okay', 'concern', 'not_checked', 'not_applicable'].includes(String(answer.status)) || !isText(answer.note) || !validTimestamp(answer.updatedAt)) return 'A checklist response is invalid or belongs to another property.';
@@ -53,7 +53,14 @@ export function validateBackupPayload(value: unknown): string | null {
       if (!isText(photo.id) || photo.propertyId !== id || !isText(photo.name) || !isText(photo.mimeType) || !photo.mimeType.startsWith('image/') || !isText(photo.caption) || (photo.includeInReport !== undefined && typeof photo.includeInReport !== 'boolean') || !validTimestamp(photo.createdAt) || !isText(photo.blob) || !/^data:image\/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/]*={0,2}$/.test(photo.blob)) return 'A photo in the backup is invalid or belongs to another property.';
       seenPhotos.push(photo.id as string);
     }
+    for (const item of evidence) {
+      if (!isText(item.id) || item.propertyId !== id || !['document','link','note'].includes(String(item.kind)) || !isText(item.name) || !item.name.trim() || item.name.length > 120 || !isText(item.description) || item.description.length > 1000 || !isText(item.source) || item.source.length > 160 || !validDate(item.capturedAt)) return 'An evidence record is invalid or belongs to another property.';
+      if (item.kind === 'link' && (!isText(item.url) || item.url.length > 2000 || !/^https?:\\/\\//i.test(item.url))) return 'An evidence link is invalid.';
+      if (item.kind === 'document' && (!isText(item.mimeType) || !isText(item.blob) || !/^data:[^;]+;base64,[A-Za-z0-9+/]*={0,2}$/.test(item.blob))) return 'An attached evidence document is invalid.';
+      if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
+      seenEvidence.push(item.id as string);
+    }
   }
-  if (!unique(seenCosts) || !unique(seenNotes) || !unique(seenPhotos)) return 'The backup contains duplicate cost, question, or photo IDs.';
+  if (!unique(seenCosts) || !unique(seenNotes) || !unique(seenPhotos) || !unique(seenEvidence)) return 'The backup contains duplicate cost, question, or photo IDs.';
   return null;
 }
