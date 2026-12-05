@@ -10,6 +10,11 @@ const validDuration = (value: unknown) => ['month', 'quarter', 'half_year', 'yea
 const unique = (values: string[]) => new Set(values).size === values.length;
 const validHttpUrl = (value: unknown) => { if (!isText(value)) return false; try { const parsed = new URL(value); return parsed.protocol === 'http:' || parsed.protocol === 'https:'; } catch { return false; } };
 const validEvidenceAttachment = (mime: unknown, blob: unknown) => { if (!isText(mime) || !isText(blob)) return false; const allowed = ['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'].includes(mime) || mime.startsWith('image/'); if (!allowed) return false; const prefix = 'data:'+mime+';base64,'; return blob.startsWith(prefix) && /^[A-Za-z0-9+/]*={0,2}$/.test(blob.slice(prefix.length)); };
+const validDocumentExtraction = (value: unknown) => {
+  if (!isRecord(value) || value.version !== 1 || !validTimestamp(value.extractedAt) || value.sourceMimeType !== 'text/plain' || typeof value.truncated !== 'boolean' || !Array.isArray(value.findings) || value.findings.length > 200) return false;
+  const categories = ['rent','deposit','fee','payment_date','obligation','restriction','notice','maintenance'];
+  return value.findings.every(finding => isRecord(finding) && isText(finding.id) && categories.includes(String(finding.category)) && isText(finding.excerpt) && finding.excerpt.length <= 600 && finding.matchType === 'keyword_match' && isRecord(finding.sourceReference) && finding.sourceReference.kind === 'line' && Number.isInteger(finding.sourceReference.startLine) && Number(finding.sourceReference.startLine) > 0 && finding.sourceReference.endLine === finding.sourceReference.startLine);
+};
 
 export function validateBackupPayload(value: unknown): string | null {
   if (!isRecord(value) || value.schemaVersion !== 1 || !Array.isArray(value.properties) || !Array.isArray(value.details)) return 'This is not a supported Good Ground backup.';
@@ -59,7 +64,8 @@ export function validateBackupPayload(value: unknown): string | null {
       if (!isText(item.id) || item.propertyId !== id || !['document','link','note'].includes(String(item.kind)) || !isText(item.name) || !item.name.trim() || item.name.length > 120 || !isText(item.description) || item.description.length > 1000 || !isText(item.source) || item.source.length > 160 || !validDate(item.capturedAt)) return 'An evidence record is invalid or belongs to another property.';
       if (item.kind === 'link' && (!isText(item.url) || item.url.length > 2000 || !validHttpUrl(item.url))) return 'An evidence link is invalid.';
       if (item.kind === 'document' && !validEvidenceAttachment(item.mimeType, item.blob)) return 'An attached evidence document is invalid.';
-      if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
+      if (item.kind !== 'document' && (item.blob !== undefined || item.mimeType !== undefined || item.extraction !== undefined)) return 'A non-document evidence record contains an unexpected attachment.';
+      if (item.extraction !== undefined && (item.mimeType !== 'text/plain' || !validDocumentExtraction(item.extraction))) return 'A document extraction record is invalid.';
       seenEvidence.push(item.id as string);
     }
   }
