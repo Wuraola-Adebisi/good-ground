@@ -223,7 +223,7 @@ test('document term extraction records matched lines and categories without rewr
     'The tenant must not sublet the premises or keep pets.',
     'The landlord is responsible for structural repairs.',
     'This agreement may be terminated by either party on one months notice.',
-  ].join('\\n');
+  ].join('\n');
   const result = extractDocumentTerms(text, '2026-12-05T12:00:00.000Z');
   assert.equal(result.version, 1);
   assert.equal(result.truncated, false);
@@ -232,14 +232,14 @@ test('document term extraction records matched lines and categories without rewr
   assert.ok(result.findings.some(f => f.category === 'restriction' && f.sourceReference.startLine === 4));
   assert.ok(result.findings.some(f => f.category === 'maintenance' && f.sourceReference.startLine === 5));
   assert.ok(result.findings.some(f => f.category === 'notice' && f.sourceReference.startLine === 6));
-  assert.equal(result.findings.find(f => f.category === 'rent').excerpt, text.split('\\n')[1]);
+  assert.equal(result.findings.find(f => f.category === 'rent').excerpt, text.split('\n')[1]);
   assert.ok(result.findings.every(f => f.matchType === 'keyword_match'));
 });
 
 test('document term extraction handles empty input, normalises line endings and caps input size', async () => {
   const { extractDocumentTerms } = await import('../src/document-intelligence.ts');
-  assert.equal(extractDocumentTerms('\\r\\n  ').findings.length, 0);
-  const result = extractDocumentTerms('Rent is due.\\r\\nDeposit is refundable.');
+  assert.equal(extractDocumentTerms('\r\n  ').findings.length, 0);
+  const result = extractDocumentTerms('Rent is due.\r\nDeposit is refundable.');
   assert.equal(result.findings[0].sourceReference.startLine, 1);
   const long = extractDocumentTerms('x'.repeat(250001));
   assert.equal(long.truncated, true);
