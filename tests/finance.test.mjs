@@ -177,3 +177,14 @@ test('backup validator preserves valid monthly housing budgets and rejects inval
   payload.properties[0].monthlyBudget = 0;
   assert.match(validateBackupPayload(payload), /invalid monthly housing budget/);
 });
+
+test('backup validator preserves property source, contact, and decision dossier fields', () => {
+  const payload = backup();
+  Object.assign(payload.properties[0], { listingSource:'Direct agent referral', listingUrl:'https://example.com/listing/1', contactName:'Property contact', contactPhone:'+2348000000000', decisionStatus:'shortlisted' });
+  assert.equal(validateBackupPayload(payload), null);
+  payload.properties[0].listingUrl = 'javascript:alert(1)';
+  assert.match(validateBackupPayload(payload), /source or contact field/);
+  payload.properties[0].listingUrl = 'https://example.com/listing/1';
+  payload.properties[0].decisionStatus = 'verified';
+  assert.match(validateBackupPayload(payload), /decision status is invalid/);
+});
