@@ -31,7 +31,7 @@ const pages = {
   },
   '/app': {
     file: 'app.html',
-    title: 'Your renting workspace | Good Ground',
+    title: 'Your housing workspace | Good Ground',
     description: 'Organise rental property details, inspection checks, costs, questions, and photo evidence on this device.',
     robots: 'noindex, nofollow, noarchive',
   },
@@ -44,7 +44,7 @@ function escapeAttribute(value) {
 for (const [route, page] of Object.entries(pages)) {
   const title = escapeAttribute(page.title);
   const description = escapeAttribute(page.description);
-    let html = template;
+  let html = template;
   html = html.replace(/<title>[^<]*<\/title>/, '<title>' + title + '</title>');
   html = html.replace(/(<meta name="description" content=")[^"]*(" \/>)/, '$1' + description + '$2');
   html = html.replace(/(<meta name="robots" content=")[^"]*(" \/>)/, '$1' + page.robots + '$2');
