@@ -29,4 +29,4 @@ npm run dev
 
 ## Development direction
 
-Good Ground will grow from a rental inspection companion into a renter-side housing intelligence product. The next product work will focus on stronger property dossiers, clearer affordability analysis, evidence-backed document review, and better comparison workflows. Verification and neighbourhood intelligence will only be introduced when reliable data sources and operational processes support them.
+Good Ground will grow from a rental inspection companion into a renter-side housing intelligence product. The current workspace supports property source and contact records, decision status tracking, inspection evidence, cost breakdowns, monthly budget checks, and side-by-side comparisons. Next work will strengthen evidence provenance and document review. Verification and neighbourhood intelligence will only be introduced when reliable data sources and operational processes support them. Verification and neighbourhood intelligence will only be introduced when reliable data sources and operational processes support them.
