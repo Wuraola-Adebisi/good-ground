@@ -1,16 +1,20 @@
-# Before You Rent
+# Good Ground
 
-A practical, mobile-first inspection companion for people renting residential property in Nigeria.
+Good Ground is a housing decision workspace for people comparing places to live.
 
-Before You Rent helps renters document what they observe, estimate the cash required to move in, track unanswered questions, and compare properties before making a commitment.
+It starts with the practical work renters need to do before committing: recording property details, documenting what they observe, understanding upfront and recurring costs, tracking unanswered questions, and comparing options side by side.
 
 ## Product principles
 
 - Evidence and transparency over opaque property scores.
-- Local working records remain available without an account; optional cloud backup is an explicit opt-in.
-- Clear separation between upfront cash, recurring charges, and refundable deposits.
-- An unchecked item is not the same as a passing inspection.
-- The tool supports a renter's decision; it does not certify a property as safe or legitimate.
+- Help people assess places they have found anywhere; do not depend on a listings marketplace.
+- Separate upfront cash, recurring charges, and refundable deposits.
+- An unchecked item is not a passing result.
+- Make uncertainty visible. Do not imply that a checklist, automated analysis, or user report certifies a property, person, document, or neighbourhood.
+
+## Current foundation
+
+The current codebase is the first Good Ground foundation, carried forward from Before You Rent. It includes guided property checks, property records, cost breakdowns, notes, photo evidence, follow-up questions, tailored checks, comparison, local data storage, export/import, and optional cloud backup infrastructure.
 
 ## Stack
 
@@ -23,6 +27,6 @@ npm install
 npm run dev
 ```
 
-## Data and privacy
+## Development direction
 
-The working copy stays in browser IndexedDB. JSON export/import remains available. Optional cloud backup is a manual snapshot per account, not live sync; it is available only after deploying `infra/template.yaml` and setting the Vercel environment variables in `.env.example`. Cloud backup uses Cognito authentication, short-lived presigned S3 URLs, a private encrypted bucket, and per-account object keys. Local and cloud copies must be deleted separately.
+Good Ground will grow from a rental inspection companion into a renter-side housing intelligence product. The next product work will focus on stronger property dossiers, clearer affordability analysis, evidence-backed document review, and better comparison workflows. Verification and neighbourhood intelligence will only be introduced when reliable data sources and operational processes support them.
