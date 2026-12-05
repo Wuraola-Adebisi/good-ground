@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { findingsForPdfPage } from '../src/pdf-intelligence.ts';
+import { findingsForPdfPage } from '../src/document-intelligence.ts';
 import { validateBackupPayload } from '../src/backup.ts';
 
 test('OCR term findings retain the original PDF page and identify OCR as the source', () => {
