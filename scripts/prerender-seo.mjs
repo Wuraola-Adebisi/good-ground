@@ -32,7 +32,7 @@ const pages = {
   '/app': {
     file: 'app.html',
     title: 'Your housing workspace | Good Ground',
-    description: 'Organise rental property details, inspection checks, costs, questions, and photo evidence on this device.',
+    description: 'Organise property details, inspection checks, costs, questions, photo evidence, and monthly housing budget comparisons.',
     robots: 'noindex, nofollow, noarchive',
   },
 };
