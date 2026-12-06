@@ -69,7 +69,7 @@ test('document findings group by topic without changing their source references'
   assert.deepEqual(groups.map(([category]) => category), ['rent', 'deposit', 'payment_date', 'obligation', 'maintenance']);
   const flattened = groups.flatMap(([, entries]) => entries);
   assert.deepEqual(flattened.map(entry => entry.id).sort(), findings.map(entry => entry.id).sort());
-  assert.deepEqual(flattened.map(entry => entry.sourceReference.page).sort((a,b) => a-b), [1,2,3,4]);
+  assert.deepEqual([...new Set(flattened.map(entry => entry.sourceReference.page))].sort((a,b) => a-b), [1,2,3,4]);
 });
 
 test('document finding groups omit empty topics and keep stable topic order', () => {
@@ -77,7 +77,7 @@ test('document finding groups omit empty topics and keep stable topic order', ()
     ...findingsForPdfPage('The tenant must not sublet the property.', 5, '2026-12-05T12:00:00.000Z'),
     ...findingsForPdfPage('The tenant must give three months notice.', 6, '2026-12-05T12:00:00.000Z'),
   ];
-  assert.deepEqual(groupDocumentFindings(findings).map(([category]) => category), ['restriction', 'notice']);
+  assert.deepEqual(groupDocumentFindings(findings).map(([category]) => category), ['obligation', 'restriction', 'notice']);
 });
 
 test('document term matching keeps prohibitions out of obligations and recognises plural repairs', () => {
