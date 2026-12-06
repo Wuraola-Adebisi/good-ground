@@ -1,20 +1,22 @@
 import {
-  ArrowDown,
   ArrowRight,
   Check,
   CheckCircle2,
   ClipboardCheck,
   House,
   Wallet,
-  FileText,
   CircleHelp,
   ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
   Menu,
   X,
-  Building2,
+  Eye,
+  HelpCircle,
 } from "lucide-react";
 import { useState } from "react";
 import { CHECKLIST } from "./types";
+import { HeroScene, Marquee } from "./Art";
 
 type Props = { path: string };
 
@@ -97,199 +99,128 @@ function SiteFooter() {
           Not a property safety certification or legal service.
         </span>
       </div>
+      <div className="site-footer-ghost" aria-hidden="true">Good Ground</div>
     </footer>
   );
 }
 function Landing() {
+  const checkCount = CHECKLIST.flatMap((section) => section.items).length;
+  const steps = [
+    { tone: "peach", icon: <House size={28} />, title: "Add the place", text: "Record the address, rent, property type and viewing date. Start with what you already know.", href: "/app?start=property", cta: "Add a property" },
+    { tone: "sky", icon: <ClipboardCheck size={28} />, title: "Look closely", text: "Work through practical checks, flag concerns, save photos and keep follow-up questions together.", href: "#what-you-can-check", cta: "See the checks" },
+    { tone: "butter", icon: <Wallet size={28} />, title: "Count the cost", text: "Separate rent, upfront payments, refundable deposits and recurring charges, then test them against a budget.", href: "/app?view=costs", cta: "Open costs" },
+    { tone: "lilac", icon: <SlidersHorizontal size={28} />, title: "Compare calmly", text: "Set your options side by side with what you observed, what it costs and what still needs an answer.", href: "/app?view=compare", cta: "Compare places" },
+  ];
+  const principles = [
+    { tone: "peach", icon: <Eye size={26} />, title: "Evidence, not scores", text: "There is no opaque property score. You see what you recorded and what is still unknown." },
+    { tone: "sky", icon: <HelpCircle size={26} />, title: "Unchecked is not a pass", text: "Anything you could not verify stays marked as unknown. It is never quietly counted as okay." },
+    { tone: "lilac", icon: <ShieldCheck size={26} />, title: "Uncertainty stays visible", text: "Checklists and matches help you notice things. They do not certify a property, a person or a document." },
+  ];
   return (
     <>
       <SiteHeader />
       <main className="marketing-page">
         <section className="hero-section">
-          <div className="hero-copy">
-            <span className="hero-eyebrow">
-              <span /> Housing decisions, made clearer
-            </span>
-            <h1>
-              Make a better move.<br /><em>with the full picture.</em>
-            </h1>
-            <p className="hero-description">
-              Compare the real cost of a place, keep your observations and unanswered questions together, and make a decision you can stand behind.
-            </p>
-            <div className="hero-actions">
-              <a
-                className="site-button site-button-primary"
-                href="/app?start=property"
-              >
-                Add a property <ArrowRight size={18} />
-              </a>
-              <a className="site-text-link" href="#how-it-works">
-                See how it works <ArrowDown size={16} />
-              </a>
-            </div>
-            <div className="hero-proof">
-              <span>
-                <Check size={15} /> Guided property checks
+          <div className="hero-card">
+            <div className="hero-copy">
+              <span className="hero-eyebrow">
+                <Sparkles size={15} /> Housing decisions, made clearer
               </span>
-              <span>
-                <Check size={15} /> Full cost breakdown
-              </span>
-              <span>
-                <Check size={15} /> Monthly budget check
-              </span>
-              <span>
-                <Check size={15} /> Side-by-side comparison
-              </span>
-            </div>
-          </div>
-          <div
-            className="hero-visual"
-            aria-label="Illustration of a rental inspection dashboard"
-          >
-            <div className="visual-sun" />
-            <div className="visual-orbit visual-orbit-one" />
-            <div className="visual-orbit visual-orbit-two" />
-            <div className="visual-building">
-              <div className="visual-roof" />
-              <div className="visual-building-face">
-                <div className="visual-window visual-window-one" />
-                <div className="visual-window visual-window-two" />
-                <div className="visual-door" />
+              <h1>
+                Make a better move, <em>with the full picture.</em>
+              </h1>
+              <p className="hero-description">
+                Compare the real cost of a place, keep your observations and unanswered questions together, and make a decision you can stand behind.
+              </p>
+              <div className="hero-actions">
+                <a className="pill-button" href="/app?start=property">
+                  Add a property{" "}
+                  <span className="pill-arrow">
+                    <ArrowRight size={18} />
+                  </span>
+                </a>
+                <a className="site-text-link" href="#how-it-works">
+                  See how it works
+                </a>
               </div>
             </div>
-            <div className="visual-plant visual-plant-a" />
-            <div className="visual-plant visual-plant-b" />
-            <div className="visual-ground" />
-            <div className="visual-note visual-note-check">
+            <HeroScene />
+            <div className="float-chip chip-a">
               <span>
-                <CheckCircle2 size={17} />
+                <CheckCircle2 size={20} />
               </span>
               <div>
                 <b>Viewing checklist</b>
-                <small>16 practical things to check</small>
+                <small>{checkCount} practical things to check</small>
               </div>
             </div>
-            <div className="visual-note visual-note-cost">
+            <div className="float-chip chip-b">
               <span>
-                <Wallet size={17} />
+                <Wallet size={20} />
               </span>
               <div>
                 <b>Cost breakdown</b>
                 <small>Rent, fees and deposits</small>
               </div>
             </div>
-            <div className="visual-label">YOUR NEXT MOVE, CONSIDERED</div>
           </div>
         </section>
-        <section className="trust-strip">
-          <p>ONE VIEWING AT A TIME</p>
-          <div>
-            <span>
-              <ClipboardCheck size={18} /> Notice the details
-            </span>
-            <span>
-              <Wallet size={18} /> Understand the money
-            </span>
-            <span>
-              <FileText size={18} /> Keep the evidence
-            </span>
-            <span>
-              <Building2 size={18} /> Compare your options
-            </span>
-          </div>
-        </section>
+
+        <Marquee items={["Notice the details", "Ask the questions", "Count the cost", "Keep the evidence", "Compare calmly", "Take your time"]} />
+
         <section className="section-how" id="how-it-works">
-          <div className="section-intro">
-            <span className="section-eyebrow">A SIMPLE PROCESS</span>
+          <div className="section-intro centered">
+            <span className="section-eyebrow">A simple process</span>
             <h2>
-              From viewing to a<br />
-              <em>clearer decision.</em>
+              From viewing to a <em>clearer decision.</em>
             </h2>
-            <p>
-              Use it while you’re at the property, then come back to your notes
-              when you have room to think.
-            </p>
+            <p>Use it while you are at the property, then come back to your notes when you have room to think.</p>
           </div>
           <div className="steps-grid">
-            <article className="step-card">
-              <span className="step-number">01</span>
-              <div className="step-icon step-icon-green">
-                <House size={23} />
-              </div>
-              <h3>Add the property</h3>
-              <p>
-                Record the address, rent, property type, and viewing date. Start
-                with what you already know.
-              </p>
-              <span className="step-line" />
-            </article>
-            <article className="step-card">
-              <span className="step-number">02</span>
-              <div className="step-icon step-icon-peach">
-                <ClipboardCheck size={23} />
-              </div>
-              <h3>Inspect and ask</h3>
-              <p>
-                Work through practical checks, flag concerns, save photos, and
-                keep follow-up questions together.
-              </p>
-              <span className="step-line" />
-            </article>
-            <article className="step-card">
-              <span className="step-number">03</span>
-              <div className="step-icon step-icon-lilac">
-                <Wallet size={23} />
-              </div>
-              <h3>Review the full picture</h3>
-              <p>
-                Break down rent and additional fees, then compare what you’ve
-                learned about each place.
-              </p>
-              <span className="step-line" />
-            </article>
+            {steps.map((step, index) => (
+              <a className={"step-card tone-" + step.tone} href={step.href} key={step.title}>
+                <span className="step-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="step-icon">{step.icon}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+                <span className="step-more">
+                  {step.cta}
+                  <span>
+                    <ArrowRight size={18} />
+                  </span>
+                </span>
+              </a>
+            ))}
           </div>
         </section>
+
         <section className="feature-section" id="what-you-can-check">
           <div className="feature-copy">
-            <span className="section-eyebrow">MORE THAN A QUICK LOOK</span>
+            <span className="section-eyebrow">More than a quick look</span>
             <h2>
-              Remember the things
-              <br />
-              that are easy to miss.
+              Remember the things that are <em>easy to miss.</em>
             </h2>
-            <p>
-              When you’re viewing a place, there’s a lot to take in. Use a
-              guided checklist to give each part of the decision some attention.
-            </p>
+            <p>When you are viewing a place, there is a lot to take in. A guided checklist gives each part of the decision some attention.</p>
             <ul className="feature-list">
               <li>
-                <CheckCircle2 size={18} />
+                <CheckCircle2 size={22} />
                 <span>
                   <b>Building and utilities</b>
-                  <small>
-                    Visible cracks, damp, water flow, drainage, sockets, and
-                    ventilation.
-                  </small>
+                  <small>Visible cracks, damp, water flow, drainage, sockets and ventilation.</small>
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={18} />
+                <CheckCircle2 size={22} />
                 <span>
                   <b>Surroundings and daily life</b>
-                  <small>
-                    Noise, mobile reception, access roads, and signs of poor
-                    drainage.
-                  </small>
+                  <small>Noise, mobile reception, access roads and signs of poor drainage.</small>
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={18} />
+                <CheckCircle2 size={22} />
                 <span>
                   <b>Questions before payment</b>
-                  <small>
-                    Fees, tenancy terms, repair promises, receipts, and who
-                    receives payment.
-                  </small>
+                  <small>Fees, tenancy terms, repair promises, receipts and who receives payment.</small>
                 </span>
               </li>
             </ul>
@@ -297,210 +228,209 @@ function Landing() {
               Explore the inspection checklist <ArrowRight size={16} />
             </a>
           </div>
-          <div className="checklist-mockup">
-            <div className="mockup-top">
-              <div>
-                <span className="mockup-kicker">PROPERTY INSPECTION</span>
-                <h3>Viewing checklist</h3>
+          <div className="feature-stage">
+            <div className="checklist-mockup">
+              <div className="mockup-top">
+                <div>
+                  <span className="mockup-kicker">PROPERTY INSPECTION</span>
+                  <h3>Viewing checklist</h3>
+                </div>
+                <span className="mockup-count">01 / 04</span>
               </div>
-              <span className="mockup-count">01 / 04</span>
-            </div>
-            <div className="mockup-progress">
-              <span />
-            </div>
-            <p className="mockup-progress-label">
-              A few checks to guide your walkthrough
-            </p>
-            <div className="mock-check">
-              <span className="mock-check-icon">
-                <House size={17} />
-              </span>
-              <div>
-                <b>Visible cracks or damp</b>
-                <small>Look at corners, ceilings and window edges.</small>
+              <div className="mockup-progress">
+                <span />
               </div>
-              <span className="mock-status">Check</span>
-            </div>
-            <div className="mock-check">
-              <span className="mock-check-icon">
-                <Wallet size={17} />
-              </span>
-              <div>
-                <b>Water supply and pressure</b>
-                <small>Run taps and ask how reliable it is.</small>
+              <p className="mockup-progress-label">A few checks to guide your walkthrough</p>
+              <div className="mock-check">
+                <span className="mock-check-icon">
+                  <House size={19} />
+                </span>
+                <div>
+                  <b>Visible cracks or damp</b>
+                  <small>Look at corners, ceilings and window edges.</small>
+                </div>
+                <span className="mock-status">Check</span>
               </div>
-              <span className="mock-status">Check</span>
-            </div>
-            <div className="mock-check">
-              <span className="mock-check-icon">
-                <ShieldCheck size={17} />
-              </span>
-              <div>
-                <b>Fees and payment details</b>
-                <small>Request a written breakdown before paying.</small>
+              <div className="mock-check">
+                <span className="mock-check-icon">
+                  <Wallet size={19} />
+                </span>
+                <div>
+                  <b>Water supply and pressure</b>
+                  <small>Run taps and ask how reliable it is.</small>
+                </div>
+                <span className="mock-status">Check</span>
               </div>
-              <span className="mock-status">Ask</span>
-            </div>
-            <div className="mockup-bottom">
-              <span>
-                <CircleHelp size={16} /> Unknown is not the same as okay.
-              </span>
-              <ArrowRight size={17} />
+              <div className="mock-check">
+                <span className="mock-check-icon">
+                  <ShieldCheck size={19} />
+                </span>
+                <div>
+                  <b>Fees and payment details</b>
+                  <small>Request a written breakdown before paying.</small>
+                </div>
+                <span className="mock-status">Ask</span>
+              </div>
+              <div className="mockup-bottom">
+                <span>
+                  <CircleHelp size={17} /> Unknown is not the same as okay.
+                </span>
+                <ArrowRight size={18} />
+              </div>
             </div>
           </div>
         </section>
-        <section className="feature-section" id="made-for-this-property">
+
+        <section className="feature-section reverse" id="made-for-this-property">
           <div className="feature-copy">
-            <span className="section-eyebrow">MADE FOR THIS PROPERTY</span>
+            <span className="section-eyebrow">Made for this property</span>
             <h2>
-              A checklist that fits
-              <br />
-              the place you are viewing.
+              A checklist that fits <em>the place you are viewing.</em>
             </h2>
             <p>
-              Tell the app which floor the flat is on, how water and power are
-              supplied, and what matters most to you. It suggests extra checks
-              and questions for that property.
+              Tell the app which floor the flat is on, how water and power are supplied, and what matters most to you. It suggests extra checks and questions for that property.
             </p>
-            <p>
-              Review the suggestions, add the ones you want, and leave out the
-              rest. They come from a built-in set of rules and what you enter,
-              and they stay in your browser.
+            <p style={{ marginTop: 18 }}>
+              Review the suggestions, add the ones you want, and leave out the rest. They come from a built-in set of rules and what you enter, and they stay in your browser.
             </p>
           </div>
-          <div className="checklist-mockup">
-            <div className="mockup-top">
-              <div>
-                <span className="mockup-kicker">SUGGESTED CHECKS</span>
-                <h3>For a top-floor flat</h3>
+          <div className="feature-stage cool">
+            <div className="checklist-mockup">
+              <div className="mockup-top">
+                <div>
+                  <span className="mockup-kicker">SUGGESTED CHECKS</span>
+                  <h3>For a top-floor flat</h3>
+                </div>
+                <span className="mockup-count">2 suggested</span>
               </div>
-              <span className="mockup-count">2 suggested</span>
-            </div>
-            <div className="mock-check">
-              <span className="mock-check-icon">
-                <House size={17} />
-              </span>
-              <div>
-                <b>Ask about roof leaks and ceiling repairs</b>
-                <small>Look for stains, sagging or peeling paint on ceilings.</small>
+              <div className="mock-check" style={{ marginTop: 24 }}>
+                <span className="mock-check-icon">
+                  <House size={19} />
+                </span>
+                <div>
+                  <b>Ask about roof leaks and ceiling repairs</b>
+                  <small>Look for stains, sagging or peeling paint on ceilings.</small>
+                </div>
+                <span className="mock-status">Check</span>
               </div>
-              <span className="mock-status">Check</span>
-            </div>
-            <div className="mock-check">
-              <span className="mock-check-icon">
-                <Wallet size={17} />
-              </span>
-              <div>
-                <b>Understand shared meter billing</b>
-                <small>Ask how each household’s share is calculated.</small>
+              <div className="mock-check">
+                <span className="mock-check-icon">
+                  <Wallet size={19} />
+                </span>
+                <div>
+                  <b>Understand shared meter billing</b>
+                  <small>Ask how each household’s share is calculated.</small>
+                </div>
+                <span className="mock-status">Ask</span>
               </div>
-              <span className="mock-status">Ask</span>
-            </div>
-            <div className="mockup-bottom">
-              <span>
-                <Check size={16} /> You choose which suggestions to add.
-              </span>
-              <ArrowRight size={17} />
+              <div className="mockup-bottom">
+                <span>
+                  <Check size={17} /> You choose which suggestions to add.
+                </span>
+                <ArrowRight size={18} />
+              </div>
             </div>
           </div>
         </section>
-        <section className="comparison-value-section">
-          <div className="section-intro">
-            <span className="section-eyebrow">MAKE THE DETAILS COUNT</span>
-            <h2>Choose with the full picture in view.</h2>
+
+        <section className="numbers">
+          <div className="numbers-copy">
+            <span className="section-eyebrow">Make the details count</span>
+            <h2>
+              Choose with the <em>full picture</em> in view.
+            </h2>
             <p>
-              A property can look right on the day and still leave important
-              questions unanswered. Keep your observations, costs, and follow-ups
-              together so you can weigh each option more clearly.
+              A property can look right on the day and still leave important questions unanswered. Keep your observations, costs and follow-ups together so you can weigh each option more clearly.
             </p>
           </div>
-          <div className="steps-grid">
-            <article className="step-card">
-              <span className="step-number">01</span>
-              <div className="step-icon step-icon-green"><ClipboardCheck size={23} /></div>
-              <h3>What you observed</h3>
-              <p>Record visible conditions, mark concerns, and keep photo evidence with the property.</p>
-              <span className="step-line" />
-            </article>
-            <article className="step-card">
-              <span className="step-number">02</span>
-              <div className="step-icon step-icon-peach"><Wallet size={23} /></div>
-              <h3>What it will cost</h3>
-              <p>Separate rent, upfront payments, refundable deposits, and recurring charges.</p>
-              <span className="step-line" />
-            </article>
-            <article className="step-card">
-              <span className="step-number">03</span>
-              <div className="step-icon step-icon-lilac"><FileText size={23} /></div>
-              <h3>What still needs an answer</h3>
-              <p>Keep questions and repair promises visible before you make a commitment.</p>
-              <span className="step-line" />
-            </article>
+          <div className="numbers-stage">
+            <div className="numbers-card">
+              <h3>What you get in every workspace</h3>
+              <div className="numbers-row">
+                <div>
+                  <strong>{checkCount}</strong>
+                  <span>guided checks to work through</span>
+                </div>
+                <div>
+                  <strong>{CHECKLIST.length}</strong>
+                  <span>sections, from the building to the paperwork</span>
+                </div>
+                <div>
+                  <strong>0</strong>
+                  <span>accounts needed to get started</span>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
+
+        <section className="principles">
+          <div className="section-intro centered">
+            <span className="section-eyebrow">How we think about it</span>
+            <h2>
+              Honest about what <em>it can’t see.</em>
+            </h2>
+          </div>
+          <div className="principles-grid">
+            {principles.map((item) => (
+              <article className={"principle-card tone-" + item.tone} key={item.title}>
+                <span>{item.icon}</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
         <section className="questions-section" id="questions">
           <div>
-            <span className="section-eyebrow">GOOD TO KNOW</span>
-            <h2>Questions, answered.</h2>
+            <span className="section-eyebrow">Good to know</span>
+            <h2>
+              Questions, <em>answered.</em>
+            </h2>
             <p>Clear expectations make for better decisions.</p>
           </div>
           <div className="faq-list">
             <details>
               <summary>Does Good Ground find properties for me?</summary>
-              <p>
-                No. It helps you assess and compare places you’ve already found.
-                It is not a property marketplace or agent directory.
-              </p>
+              <p>No. It helps you assess and compare places you’ve already found. It is not a property marketplace or agent directory.</p>
             </details>
             <details>
-              <summary>
-                Does it verify a landlord or certify a property as safe?
-              </summary>
-              <p>
-                No. It helps you organise observations and questions. It cannot
-                verify identity, ownership, authority to rent, or hidden
-                building defects.
-              </p>
+              <summary>Does it verify a landlord or certify a property as safe?</summary>
+              <p>No. It helps you organise observations and questions. It cannot verify identity, ownership, authority to rent, or hidden building defects.</p>
             </details>
             <details>
               <summary>What costs can I record?</summary>
-              <p>
-                You can record rent, one-off fees, refundable deposits, and recurring charges, then compare the monthly total with your housing budget.
-              </p>
+              <p>You can record rent, one-off fees, refundable deposits, and recurring charges, then compare the monthly total with your housing budget.</p>
             </details>
             <details>
               <summary>Can I compare more than one property?</summary>
-              <p>
-                Yes. Add multiple properties, record what you learn about each
-                one, and open the comparison view in the app.
-              </p>
+              <p>Yes. Add multiple properties, record what you learn about each one, and open the comparison view in the app.</p>
             </details>
             <details>
               <summary>Where is my information stored?</summary>
               <p>
-                Your records are saved in the browser you use, and you do not need
-                an account. They do not move between devices automatically. You
-                can download a backup file at any time and restore it later or
-                on another device.
+                Your records are saved in the browser you use, and you do not need an account. They do not move between devices automatically. You can download a backup file at any time and restore it later or on another device.
               </p>
             </details>
           </div>
         </section>
+
         <section className="closing-cta">
-          <div className="closing-cta-art">
+          <div className="closing-cta-art" aria-hidden="true">
+            <span />
             <span />
             <span />
             <span />
           </div>
           <div>
-            <span className="section-eyebrow">YOUR NEXT VIEWING</span>
-            <h2>Go in with better questions.</h2>
+            <span className="section-eyebrow">Your next viewing</span>
+            <h2>
+              Go in with <em>better questions.</em>
+            </h2>
             <p>Make room to notice the details before you make a commitment.</p>
-            <a
-              className="site-button site-button-light"
-              href="/app?start=property"
-            >
-              Start your shortlist <ArrowRight size={17} />
+            <a className="site-button site-button-light" href="/app?start=property">
+              Start your shortlist <ArrowRight size={18} />
             </a>
           </div>
         </section>

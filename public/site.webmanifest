@@ -5,8 +5,8 @@
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F7F4EA",
-  "theme_color": "#344B3B",
+  "background_color": "#FFFEFB",
+  "theme_color": "#243B6B",
   "lang": "en-NG",
   "categories": [
     "utilities",
