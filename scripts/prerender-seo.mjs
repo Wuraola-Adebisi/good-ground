@@ -41,6 +41,8 @@ function escapeAttribute(value) {
   return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 }
 
+const origin = (template.match(/<link rel="canonical" href="([^"]*?)\/?"/) || [])[1] || '';
+
 for (const [route, page] of Object.entries(pages)) {
   const title = escapeAttribute(page.title);
   const description = escapeAttribute(page.description);
@@ -53,7 +55,18 @@ for (const [route, page] of Object.entries(pages)) {
   html = html.replace(/(<meta property="og:description" content=")[^"]*(" \/>)/, '$1' + description + '$2');
   html = html.replace(/(<meta name="twitter:title" content=")[^"]*(" \/>)/, '$1' + title + '$2');
   html = html.replace(/(<meta name="twitter:description" content=")[^"]*(" \/>)/, '$1' + description + '$2');
+  if (origin) {
+    html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, '$1' + origin + route + '$2');
+    html = html.replace(/(<meta property="og:url" content=")[^"]*(")/, '$1' + origin + route + '$2');
+  }
   await writeFile(join(outputDir, page.file), html, 'utf8');
+}
+
+if (origin) {
+  const urls = ['/', ...Object.keys(pages).filter((route) => pages[route].robots.startsWith('index'))];
+  const body = urls.map((route) => '  <url><loc>' + origin + (route === '/' ? '/' : route) + '</loc></url>').join('\n');
+  await writeFile(join(outputDir, 'sitemap.xml'), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '\n</urlset>\n', 'utf8');
+  await writeFile(join(outputDir, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /app\n\nSitemap: ' + origin + '/sitemap.xml\n', 'utf8');
 }
 
 console.log('Generated static SEO entry points for: ' + Object.keys(pages).join(', '));
