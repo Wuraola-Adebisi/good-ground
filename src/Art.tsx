@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+const f = (value: string) => ({ fill: value });
+
 export type Scene = 'room' | 'door' | 'coins' | 'notes' | 'compare' | 'street';
 
 const photos: Record<Scene, string> = {
