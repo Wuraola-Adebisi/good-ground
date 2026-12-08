@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ChangeEvent, type CSSProperties, type FormEvent, type ReactNode } from 'react';
 import { Camera, ImagePlus, ArrowDownRight, ArrowLeft, ArrowRight, Banknote, Building2, CalendarDays, Check, CheckCircle2, ChevronDown, CircleHelp, ClipboardCheck, Clock3, FileText, Home, House, MapPin, Pencil, Plus, Search, ShieldCheck, SlidersHorizontal, Trash2, Wallet, X } from 'lucide-react';
 import { FloorPlan, HouseTile, Glyph } from './Art';
-import { Words, useReveal } from './Motion';
+import { useReveal } from './Motion';
 import { deleteAllData, deleteProperty, getAnswers, getCosts, getEvidence, getNotes, getPhotos, getProperties, importBackupData, removeCost, removeNote, removePhoto, saveAnswer, saveCost, saveNote, savePhoto, saveProperty } from './db';
 import { CHECKLIST, type CheckStatus, type EvidenceRecord, type InspectionAnswer, type InspectionNote, type InspectionPhoto, type PersonalisedCheck, type PropertyCost, type PropertyRecord } from './types';
 import PersonalisedChecklistBuilder from './PersonalisedChecklistBuilder';
@@ -308,17 +308,16 @@ function Overview({properties,active,answered,concerns,progress,total,onCreate,o
   ];
   return <>
     <section className="ov-hero">
+      <h1 className="sr-only">Overview</h1>
       <div className="ov-hero-copy">
-        <span className="eyebrow">Your renting space</span>
-        <h1><Words text="Find a place." /> <em><Words text="Know what you’re getting." start={3} /></em></h1>
-        <p>A calmer way to inspect a rental, get clear on the real cost, and keep your questions in one place.</p>
+        <dl className="ov-stats" aria-label="Workspace summary">
+          <div><dt>Places</dt><dd>{pad(properties.length)}</dd></div>
+          <div><dt>Checks answered</dt><dd>{active ? answered + '/' + total : '--'}</dd></div>
+          <div><dt>Concerns</dt><dd className={concerns ? 'is-concern' : ''}>{active ? pad(concerns) : '--'}</dd></div>
+        </dl>
         <div className="ov-actions">
           <button className="pill-button" onClick={onCreate}>Add a property <span className="pill-arrow"><ArrowRight size={16}/></span></button>
           {properties.length ? <button className="button-secondary" onClick={() => onNavigate('properties')}>See your places</button> : <a className="button-secondary" href="/inspection-checklist">Preview the checklist</a>}
-        </div>
-        <div className="ov-status" aria-label="Workspace summary">
-          <span><b>{pad(properties.length)}</b> {properties.length===1?'place':'places'}</span>
-          {active && <span><b>{answered}/{total}</b> checks</span>}
         </div>
       </div>
       <div className="ov-visual"><FloorPlan/></div>

@@ -314,7 +314,8 @@
   .legal-page { padding: 32px 0 72px; }
 }
 
-/* ---------- Hover motion ---------- */
+/* ---------- Hover motion (pointer devices only) ---------- */
+@media (hover: hover) {
 .step-card, .principle-card { transition: transform 320ms var(--ease), box-shadow 320ms var(--ease); }
 .step-card:hover, .principle-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 18px 40px -18px rgba(0, 0, 0, 0.22); }
 .pill-button .pill-arrow { transition: transform 280ms var(--ease); }
@@ -323,6 +324,7 @@
 .site-nav-cta:hover .site-nav-cta-arrow, .sf-cta:hover .site-nav-cta-arrow { transform: translateX(3px); }
 .product { transition: transform 600ms var(--ease), box-shadow 600ms var(--ease); }
 .product:hover { transform: translateY(-6px); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
@@ -351,3 +353,7 @@
   .statement { padding-top: 72px; }
 }
 @media (prefers-reduced-motion: reduce) { .in .sky-pop { animation-duration: 1ms; } }
+
+/* ---------- Phone refinements ---------- */
+.site-footer a:not(.sf-cta) { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer a:not(.sf-cta) { min-width: 44px; }

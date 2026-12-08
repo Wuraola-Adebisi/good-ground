@@ -163,6 +163,7 @@ em { font-style: normal; font-weight: inherit; color: var(--muted); }
 .icon-button:hover { background: var(--surface); color: var(--ink); }
 .icon-button.subtle { box-shadow: none; background: var(--surface); }
 .icon-button.tiny { width: 36px; height: 36px; border-radius: 8px; }
+@media (pointer: coarse) { .icon-button.tiny { width: 44px; height: 44px; } }
 .icon-button.danger { color: var(--danger); }
 .icon-button.danger:hover { background: var(--danger-soft); }
 
@@ -206,7 +207,7 @@ em { font-style: normal; font-weight: inherit; color: var(--muted); }
 .loader { width: 28px; height: 28px; border: 2px solid var(--gray-200); border-top-color: var(--ink); border-radius: 50%; animation: spin 0.8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 12px; padding: 13px 20px; box-shadow: var(--shadow-pop); font-size: 15px; max-width: calc(100% - 32px); animation: toast-in var(--dur-2) var(--ease); }
+.toast { position: fixed; left: 50%; bottom: 104px; transform: translateX(-50%); z-index: 80; display: flex; align-items: center; gap: 10px; background: var(--ink); color: #fff; border-radius: 12px; padding: 13px 20px; box-shadow: var(--shadow-pop); font-size: 15px; width: max-content; max-width: calc(100vw - 32px); animation: toast-in var(--dur-2) var(--ease); }
 @keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } to { opacity: 1; transform: translate(-50%, 0); } }
 
 /* ---------- Forms ---------- */
@@ -287,3 +288,5 @@ em { font-style: normal; font-weight: inherit; color: var(--muted); }
   .reveal-ready .rv:not(.in) { transform: none; }
   @keyframes word-in { to { opacity: 1; } }
 }
+
+@media (max-width: 700px) { .icon-button.tiny { width: 44px; height: 44px; } }
