@@ -51,7 +51,7 @@ export default function AffordabilityCard({ monthlyCost, monthlyBudget, onSave }
       <div className="affordability-heading">
         <span className="affordability-icon"><Wallet size={19} /></span>
         <div>
-          <span className="affordability-eyebrow">MONTHLY HOUSING BUDGET</span>
+          <span className="affordability-eyebrow">Monthly housing budget</span>
           <h3 id="affordability-title">Does this place fit?</h3>
         </div>
       </div>

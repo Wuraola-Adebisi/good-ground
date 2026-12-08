@@ -1,7 +1,7 @@
 .affordability-card { margin-top: 28px; padding: 28px; background: #fff; border-radius: var(--r); }
 .affordability-heading { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
 .affordability-icon { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; background: var(--peach); color: var(--navy); flex-shrink: 0; }
-.affordability-eyebrow { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-2); }
+.affordability-eyebrow { display: block; font-size: 12px; font-weight: 800; letter-spacing: 0; color: var(--muted); }
 .affordability-heading h3 { margin: 4px 0 0; font-size: 24px; color: var(--ink); }
 .affordability-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 12px; align-items: end; }
 .affordability-form label { grid-column: 1 / -1; font-size: 14px; font-weight: 700; color: var(--ink); }
@@ -9,7 +9,7 @@
 .affordability-input:focus-within { border-color: var(--navy); box-shadow: 0 0 0 4px var(--sky); }
 .affordability-input > span { font-size: 16px; font-weight: 700; }
 .affordability-input input { width: 100%; min-width: 0; border: 0; outline: 0 !important; background: transparent; font: 600 16px var(--sans); color: var(--ink); }
-.affordability-form button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--navy); color: #fff; font-size: 15px; font-weight: 700; white-space: nowrap; }
+.affordability-form button { min-height: 52px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15px; font-weight: 500; white-space: nowrap; }
 .affordability-form button:hover { background: var(--navy-2); }
 .affordability-form button:disabled { opacity: 0.65; cursor: wait; }
 .affordability-result { display: flex; align-items: flex-start; gap: 12px; margin-top: 18px; padding: 16px 18px; border-radius: var(--r-sm); }
