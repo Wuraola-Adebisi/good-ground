@@ -1,93 +1,51 @@
-import { useState } from 'react';
+import type { CSSProperties } from 'react';
 
-const f = (value: string) => ({ fill: value });
+/**
+ * Line art only. Everything is drawn with currentColor strokes so it follows
+ * the page colours, weighs almost nothing and never needs a network request.
+ */
 
-export type Scene = 'room' | 'door' | 'coins' | 'notes' | 'compare' | 'street';
+const draw = (i: number): CSSProperties => ({ ['--i' as string]: i });
 
-const photos: Record<Scene, string> = {
-  room: 'https://images.pexels.com/photos/19239903/pexels-photo-19239903/free-photo-of-interior-of-a-modern-living-room.jpeg?auto=compress&dpr=1&h=750&w=1260',
-  door: 'https://images.pexels.com/photos/31989061/pexels-photo-31989061/free-photo-of-hand-holding-keys-at-doorway-in-new-home.jpeg?auto=compress&dpr=1&h=750&w=1260',
-  coins: 'https://images.pexels.com/photos/5466810/pexels-photo-5466810.jpeg?auto=compress&dpr=1&h=750&w=1260',
-  notes: 'https://images.pexels.com/photos/8293680/pexels-photo-8293680.jpeg?auto=compress&dpr=1&h=750&w=1260',
-  compare: 'https://images.pexels.com/photos/35818904/pexels-photo-35818904/free-photo-of-modern-apartment-building-exterior-view.jpeg?auto=compress&dpr=1&h=750&w=1260',
-  street: 'https://images.pexels.com/photos/34819643/pexels-photo-34819643/free-photo-of-modern-residential-street-with-apartment-buildings.jpeg?auto=compress&dpr=1&h=750&w=1260',
-};
-
-function PhotoFallback({ className = '' }: { className?: string }) {
-  return <div className={'art-panel art-photo-fallback ' + className} aria-hidden="true" />;
-}
-
-/** Pexels photography used as decorative editorial imagery throughout the site. */
-export function Photo({ scene, className = '' }: { scene: Scene; className?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <PhotoFallback className={className} />;
+/** A row of three houses that draws itself once on load. */
+export function Blueprint({ className = '' }: { className?: string }) {
   return (
-    <img
-      className={'art-panel photo ' + className}
-      src={photos[scene]}
-      alt=""
-      width={1200}
-      height={900}
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-/** Wide residential photograph used in the homepage hero. */
-export function HeroImage({ className = '' }: { className?: string }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <PhotoFallback className={'art-hero ' + className} />;
-  return (
-    <img
-      className={'art-hero art-hero-photo ' + className}
-      src="https://images.pexels.com/photos/34819643/pexels-photo-34819643/free-photo-of-modern-residential-street-with-apartment-buildings.jpeg?auto=compress&dpr=1&h=1200&w=2200"
-      alt=""
-      width={1880}
-      height={1000}
-      decoding="async"
-      fetchPriority="high"
-      referrerPolicy="no-referrer"
-      onError={() => setFailed(true)}
-    />
-  );
-}
-
-/** Kept for the property cards: four house variants that follow the card tone. */
-export function HouseTile({ variant = 0, className = '' }: { variant?: number; className?: string }) {
-  const scenes: Scene[] = ['street', 'room', 'door', 'compare'];
-  return <Photo scene={scenes[variant % scenes.length]} className={className} />;
-}
-
-export function Sparkle({ size = 18, color = 'currentColor' }: { size?: number; color?: string }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M12 1 L14.4 9.6 L23 12 L14.4 14.4 L12 23 L9.6 14.4 L1 12 L9.6 9.6Z" style={f(color)} />
+    <svg className={'blueprint ' + className} viewBox="0 0 560 360" role="img" aria-label="Line drawing of three houses on a street" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path className="bp-draw" style={draw(0)} pathLength={1} d="M12 316H548" />
+      {/* left house */}
+      <path className="bp-draw" style={draw(1)} pathLength={1} d="M40 316V196L116 140L192 196V316" />
+      <path className="bp-draw" style={draw(2)} pathLength={1} d="M24 204L116 134L208 204" />
+      <path className="bp-draw" style={draw(3)} pathLength={1} d="M96 316V252H136V316" />
+      <path className="bp-draw" style={draw(3)} pathLength={1} d="M62 218H88V244H62ZM144 218H170V244H144Z" />
+      {/* middle house, tallest */}
+      <path className="bp-draw" style={draw(2)} pathLength={1} d="M214 316V120H346V316" />
+      <path className="bp-draw" style={draw(3)} pathLength={1} d="M214 120L280 72L346 120" />
+      <path className="bp-draw" style={draw(4)} pathLength={1} d="M258 316V252H302V316" />
+      <path className="bp-draw" style={draw(4)} pathLength={1} d="M234 144H262V176H234ZM298 144H326V176H298ZM234 196H262V228H234ZM298 196H326V228H298Z" />
+      {/* right house */}
+      <path className="bp-draw" style={draw(3)} pathLength={1} d="M368 316V184H520V316" />
+      <path className="bp-draw" style={draw(4)} pathLength={1} d="M356 184L444 128L532 184" />
+      <path className="bp-draw" style={draw(5)} pathLength={1} d="M420 316V256H460V316" />
+      <path className="bp-draw" style={draw(5)} pathLength={1} d="M388 208H414V236H388ZM474 208H500V236H474Z" />
+      {/* survey marks */}
+      <path className="bp-draw bp-mark" style={draw(6)} pathLength={1} d="M12 340H548M12 334V346M548 334V346M280 334V346" />
+      {/* tick that lands on the middle house */}
+      <circle className="bp-pop" cx="280" cy="40" r="16" fill="var(--ground)" stroke="var(--accent)" />
+      <path className="bp-draw bp-tick" style={draw(8)} pathLength={1} d="M272 40L278 46L289 34" stroke="var(--accent)" strokeWidth="2" />
     </svg>
   );
 }
 
-/** Thin flat text strip, as between sections on the Uniqum reference. */
-export function Marquee({ items, dark = false }: { items: string[]; dark?: boolean }) {
-  const row = (
-    <div className="marquee-row" aria-hidden="true">
-      {items.map((text, i) => (
-        <span key={i}>
-          <Sparkle size={12} /> {text}
-        </span>
-      ))}
-    </div>
-  );
+/** Small line house for property cards. Four variants, chosen by index. */
+export function HouseTile({ variant = 0, className = '' }: { variant?: number; className?: string }) {
+  const v = variant % 4;
   return (
-    <div className={'marquee' + (dark ? ' marquee-dark' : '')} role="presentation">
-      <div className="marquee-track">
-        {row}
-        {row}
-        {row}
-        {row}
-      </div>
-    </div>
+    <svg className={'house-glyph ' + className} viewBox="0 0 120 80" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M8 70H112" />
+      {v === 0 && <><path d="M30 70V38L60 16L90 38V70" /><path d="M52 70V50H68V70" /><path d="M22 40L60 12L98 40" /></>}
+      {v === 1 && <><path d="M24 70V30H96V70" /><path d="M24 30L60 12L96 30" /><path d="M36 42H50V56H36ZM70 42H84V56H70Z" /><path d="M54 70V58H66V70" /></>}
+      {v === 2 && <><path d="M18 70V44H62V70M62 70V24H102V70" /><path d="M62 24L82 12L102 24" /><path d="M30 70V56H44V70" /><path d="M74 36H90V50H74Z" /></>}
+      {v === 3 && <><path d="M26 70V34L60 18L94 34V70" /><path d="M44 46H58V60H44ZM64 46H78V60H64Z" /><path d="M18 36L60 14L102 36" /></>}
+    </svg>
   );
 }

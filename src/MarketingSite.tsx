@@ -8,15 +8,14 @@ import {
   CircleHelp,
   ShieldCheck,
   SlidersHorizontal,
-  Sparkles,
   Menu,
   X,
   Eye,
   HelpCircle,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { CHECKLIST } from "./types";
-import { HeroImage, Marquee, Photo } from "./Art";
+import { HouseTile } from "./Art";
 
 type Props = { path: string };
 
@@ -24,16 +23,16 @@ function Brand({ light = false }: { light?: boolean }) {
   return (
     <a className={"site-brand" + (light ? " site-brand-light" : "")} href="/" aria-label="Good Ground home">
       <span className="site-brand-mark">
-        <House size={18} />
+        <House size={17} strokeWidth={2.2} />
       </span>
       <b>Good Ground</b>
     </a>
   );
 }
-function SiteHeader({ overlay = false }: { overlay?: boolean }) {
+function SiteHeader() {
   const [open, setOpen] = useState(false);
   return (
-    <header className={"site-header" + (overlay ? " site-header-overlay" : "")}>
+    <header className="site-header">
       <div className="site-header-inner">
         <Brand />
         <button
@@ -57,11 +56,7 @@ function SiteHeader({ overlay = false }: { overlay?: boolean }) {
           <a href="/#questions" onClick={() => setOpen(false)}>
             FAQs
           </a>
-          <a
-            className="site-nav-cta"
-            href="/app?start=property"
-            onClick={() => setOpen(false)}
-          >
+          <a className="site-nav-cta" href="/app?start=property" onClick={() => setOpen(false)}>
             Open workspace
             <span className="site-nav-cta-arrow">
               <ArrowRight size={16} />
@@ -75,98 +70,202 @@ function SiteHeader({ overlay = false }: { overlay?: boolean }) {
 function SiteFooter() {
   return (
     <footer className="site-footer">
-      <div className="site-footer-main">
-        <div className="site-footer-cta">
-          <Brand light />
-          <h2>Go in with better questions</h2>
-          <a className="site-button site-button-butter" href="/app?start=property">
-            Start your shortlist
-            <span className="site-nav-cta-arrow">
-              <ArrowRight size={16} />
+      <div className="site-footer-card on-dark">
+        <div className="site-footer-main">
+          <div className="sf-brand">
+            <Brand light />
+            <p>Make a better move. A calm place to inspect a rental, count the real cost and compare your options.</p>
+            <span className="sf-status">
+              <i className="live-dot" aria-hidden="true" />
+              Records stay in your browser. No account.
             </span>
-          </a>
-          <Photo scene="street" className="tone-peach footer-art" />
+            <a className="sf-cta" href="/app?start=property">
+              Start your shortlist
+              <span className="site-nav-cta-arrow">
+                <ArrowRight size={16} />
+              </span>
+            </a>
+          </div>
+          <div className="site-footer-links">
+            <div>
+              <b>Explore</b>
+              <a href="/#how-it-works">How it works</a>
+              <a href="/#what-you-can-check">What you can check</a>
+              <a href="/inspection-checklist">Inspection checklist</a>
+              <a href="/#questions">FAQs</a>
+            </div>
+            <div>
+              <b>Workspace</b>
+              <a href="/app?start=property">Add a property</a>
+              <a href="/app?view=costs">Costs</a>
+              <a href="/app?view=compare">Compare</a>
+            </div>
+            <div>
+              <b>Information</b>
+              <a href="/contact">Contact</a>
+              <a href="/privacy">Privacy policy</a>
+              <a href="/terms">Terms of use</a>
+            </div>
+          </div>
         </div>
-        <div className="site-footer-links">
-          <div>
-            <b>Explore</b>
-            <a href="/#how-it-works">How it works</a>
-            <a href="/#what-you-can-check">What you can check</a>
-            <a href="/inspection-checklist">Inspection checklist</a>
-            <a href="/#questions">FAQs</a>
-          </div>
-          <div>
-            <b>Workspace</b>
-            <a href="/app?start=property">Add a property</a>
-            <a href="/app?view=costs">Costs</a>
-            <a href="/app?view=compare">Compare</a>
-          </div>
-          <div>
-            <b>Information</b>
-            <a href="/contact">Contact</a>
-            <a href="/privacy">Privacy policy</a>
-            <a href="/terms">Terms of use</a>
-          </div>
+        <div className="site-footer-bottom">
+          <span>© {new Date().getFullYear()} Good Ground</span>
+          <span className="site-footer-disclaimer">
+            Decision support, not a property safety certification or legal service.
+          </span>
         </div>
       </div>
-      <div className="site-footer-bottom">
-        <span>© {new Date().getFullYear()} Good Ground. Make a better move.</span>
-        <span className="site-footer-disclaimer">
-          Not a property safety certification or legal service.
-        </span>
-      </div>
-      <div className="site-footer-ghost" aria-hidden="true">Good Ground</div>
     </footer>
   );
 }
+
+/** Decorative example of the workspace. Hidden from assistive tech; the text below stands in for it. */
+function ProductWindow() {
+  return (
+    <>
+      <p className="sr-only">
+        Example of the Good Ground workspace: a saved place, a checklist with some checks answered, and a cost breakdown.
+      </p>
+      <div className="product" aria-hidden="true">
+        <div className="product-bar">
+          <i />
+          <i />
+          <i />
+          <b>goodground / example place</b>
+        </div>
+        <div className="product-body">
+          <div className="pm-col pm-place">
+            <span className="pm-label">Place</span>
+            <h3>Flat on Awolowo Road</h3>
+            <p>Ibadan · 2 bed · viewed this week</p>
+            <div className="pm-house">
+              <HouseTile variant={1} />
+            </div>
+            <div className="pm-rent">
+              <strong>₦1,800,000</strong>
+              <span>per year</span>
+            </div>
+          </div>
+          <div className="pm-col pm-checks">
+            <span className="pm-label">Inspection</span>
+            <div className="pm-ring-row">
+              <div className="ring" style={{ "--p": 64 } as CSSProperties}>
+                <span>64%</span>
+              </div>
+              <div>
+                <b>Checks answered</b>
+                <small>1 concern to look at again</small>
+              </div>
+            </div>
+            <div className="pm-check" style={{ "--k": 0 } as CSSProperties}>
+              <span>Water supply and pressure</span>
+              <em className="chip chip-ok">Looks okay</em>
+            </div>
+            <div className="pm-check" style={{ "--k": 1 } as CSSProperties}>
+              <span>Visible cracks or damp</span>
+              <em className="chip chip-warn">Needs attention</em>
+            </div>
+            <div className="pm-check" style={{ "--k": 2 } as CSSProperties}>
+              <span>Fees and payment details</span>
+              <em className="chip chip-idle">Not checked</em>
+            </div>
+          </div>
+          <div className="pm-col pm-cost">
+            <span className="pm-label">Cost to move in</span>
+            {[
+              ["Rent", "₦1,800,000", "100%", false],
+              ["Agent fee", "₦180,000", "10%", false],
+              ["Legal fee", "₦180,000", "10%", false],
+              ["Caution deposit", "₦200,000", "11%", true],
+            ].map(([label, amount, width, soft], k) => (
+              <div className="pm-line" key={label as string}>
+                <div>
+                  <span>{label}</span>
+                  <b>{amount}</b>
+                </div>
+                <div className="pm-bar">
+                  <i className={soft ? "soft" : ""} style={{ "--w": width, "--k": k } as CSSProperties} />
+                </div>
+              </div>
+            ))}
+            <div className="pm-total">
+              <span>Cash due at start</span>
+              <strong>₦2,360,000</strong>
+            </div>
+          </div>
+        </div>
+        <div className="pm-dock">
+          <span>
+            <House size={18} />
+          </span>
+          <span className="on">
+            <ClipboardCheck size={18} />
+          </span>
+          <span>
+            <Wallet size={18} />
+          </span>
+          <span>
+            <SlidersHorizontal size={18} />
+          </span>
+          <span>
+            <CircleHelp size={18} />
+          </span>
+        </div>
+      </div>
+    </>
+  );
+}
+
 function Landing() {
   const checkCount = CHECKLIST.flatMap((section) => section.items).length;
   const steps = [
-    { tone: "peach", scene: "door" as const, icon: <House size={18} />, title: "Add the place", text: "Record the address, rent, property type and viewing date.", href: "/app?start=property", cta: "Add a property" },
-    { tone: "sky", scene: "notes" as const, icon: <ClipboardCheck size={18} />, title: "Look closely", text: "Work through practical checks, flag concerns and save photos.", href: "#what-you-can-check", cta: "See the checks" },
-    { tone: "butter", scene: "coins" as const, icon: <Wallet size={18} />, title: "Count the cost", text: "Separate rent, upfront payments, refundable deposits and recurring charges.", href: "/app?view=costs", cta: "Open costs" },
-    { tone: "lilac", scene: "compare" as const, icon: <SlidersHorizontal size={18} />, title: "Compare calmly", text: "Set your options side by side with what you saw and what it costs.", href: "/app?view=compare", cta: "Compare places" },
+    { icon: <House size={20} />, title: "Add the place", text: "Record the address, rent, property type and viewing date.", href: "/app?start=property", cta: "Add a property" },
+    { icon: <ClipboardCheck size={20} />, title: "Look closely", text: "Work through practical checks, flag concerns and save photos.", href: "#what-you-can-check", cta: "See the checks" },
+    { icon: <Wallet size={20} />, title: "Count the cost", text: "Separate rent, upfront payments, refundable deposits and recurring charges.", href: "/app?view=costs", cta: "Open costs" },
+    { icon: <SlidersHorizontal size={20} />, title: "Compare calmly", text: "Set your options side by side with what you saw and what it costs.", href: "/app?view=compare", cta: "Compare places" },
   ];
   const covers = ["Damp and cracks", "Water and power", "Noise and access", "Fees and receipts", "Tenancy terms"];
   const principles = [
-    { tone: "peach", icon: <Eye size={20} />, title: "Evidence, not scores", text: "There is no opaque property score. You see what you recorded and what is still unknown." },
-    { tone: "sky", icon: <HelpCircle size={20} />, title: "Unchecked is not a pass", text: "Anything you could not verify stays marked as unknown. It is never quietly counted as okay." },
-    { tone: "butter", icon: <ShieldCheck size={20} />, title: "Uncertainty stays visible", text: "Checklists and matches help you notice things. They do not certify a property, a person or a document." },
+    { icon: <Eye size={20} />, title: "Evidence, not scores", text: "There is no opaque property score. You see what you recorded and what is still unknown." },
+    { icon: <HelpCircle size={20} />, title: "Unchecked is not a pass", text: "Anything you could not verify stays marked as unknown. It is never quietly counted as okay." },
+    { icon: <ShieldCheck size={20} />, title: "Uncertainty stays visible", text: "Checklists and matches help you notice things. They do not certify a property, a person or a document." },
   ];
   return (
     <>
+      <SiteHeader />
       <main className="marketing-page">
-        <section className="hero-section">
-          <div className="hero-card">
-            <HeroImage />
-            <SiteHeader overlay />
-            <div className="hero-copy">
-              <h1>
-                Make a better move, <em>with the full picture</em>
-              </h1>
-              <p className="hero-description">
-                Compare the real cost of a place, keep your observations and unanswered questions together, and decide with confidence.
-              </p>
-              <a className="pill-button on-light" href="/app?start=property">
-                Add a property
-                <span className="pill-arrow">
-                  <ArrowRight size={18} />
-                </span>
-              </a>
-            </div>
-            <div className="hero-stat">
-              <strong>{checkCount}+</strong>
-              <span>guided checks for every viewing</span>
-            </div>
+        <section className="hero">
+          <span className="hero-badge">
+            <i className="live-dot" aria-hidden="true" />
+            Free to use. No account. Stored in your browser.
+          </span>
+          <h1>
+            Make a better move, <em>with the full picture.</em>
+          </h1>
+          <p className="hero-description">
+            Compare the real cost of a place, keep your observations and unanswered questions together, and decide with confidence.
+          </p>
+          <div className="hero-actions">
+            <a className="pill-button" href="/app?start=property">
+              Add a property
+              <span className="pill-arrow">
+                <ArrowRight size={16} />
+              </span>
+            </a>
+            <a className="button-secondary" href="/inspection-checklist">
+              Preview the checklist
+            </a>
           </div>
+          <ProductWindow />
         </section>
 
         <section className="covers" aria-label="What a viewing should cover">
           <p>Every viewing should cover the same ground</p>
           <ul>
-            {covers.map((text) => (
+            {covers.map((text, i) => (
               <li key={text}>
-                <Sparkles size={16} /> {text}
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                {text}
               </li>
             ))}
           </ul>
@@ -174,17 +273,20 @@ function Landing() {
 
         <section className="section-how" id="how-it-works">
           <h2 className="section-title">
-            Everything you need to <br />
-            decide on <em>a place</em>
+            Everything you need to decide on <em>a place</em>
           </h2>
           <div className="steps-grid">
-            {steps.map((step) => (
-              <a className={"step-card tone-" + step.tone} href={step.href} key={step.title}>
-                <span className="step-icon">{step.icon}</span>
+            {steps.map((step, i) => (
+              <a className="step-card" href={step.href} key={step.title}>
+                <div className="step-top">
+                  <span className="step-icon">{step.icon}</span>
+                  <span className="step-index">{String(i + 1).padStart(2, "0")}</span>
+                </div>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
-                <span className="step-more">{step.cta}</span>
-                <Photo scene={step.scene} className="step-art" />
+                <span className="step-more">
+                  {step.cta} <ArrowRight size={15} />
+                </span>
               </a>
             ))}
           </div>
@@ -220,11 +322,11 @@ function Landing() {
             <a className="pill-button" href="/inspection-checklist">
               Explore the checklist
               <span className="pill-arrow">
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </span>
             </a>
           </div>
-          <div className="split-stage tone-sky">
+          <div className="split-stage">
             <div className="checklist-mockup">
               <div className="mockup-top">
                 <div>
@@ -273,10 +375,8 @@ function Landing() {
           </div>
         </section>
 
-        <Marquee items={["Notice the details", "Ask the questions", "Count the cost", "Keep the evidence", "Compare calmly", "Take your time"]} />
-
         <section className="split reverse" id="made-for-this-property">
-          <div className="split-stage tone-peach">
+          <div className="split-stage">
             <div className="checklist-mockup">
               <div className="mockup-top">
                 <div>
@@ -324,7 +424,7 @@ function Landing() {
             <a className="pill-button" href="/app?start=property">
               Try it on a property
               <span className="pill-arrow">
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </span>
             </a>
           </div>
@@ -334,36 +434,30 @@ function Landing() {
           <h2 className="section-title">
             We are all about the <em>details</em>
           </h2>
-          <div className="numbers-stage">
-            <div className="numbers-card">
-              <Photo scene="room" className="numbers-art tone-sky" />
-              <div className="numbers-row">
-                <div>
-                  <strong>{checkCount}</strong>
-                  <span>guided checks</span>
-                </div>
-                <div>
-                  <strong>{CHECKLIST.length}</strong>
-                  <span>sections to work through</span>
-                </div>
-                <div>
-                  <strong>0</strong>
-                  <span>accounts needed</span>
-                </div>
-              </div>
+          <div className="numbers-row">
+            <div>
+              <strong>{checkCount}</strong>
+              <span>guided checks</span>
+            </div>
+            <div>
+              <strong>{CHECKLIST.length}</strong>
+              <span>sections to work through</span>
+            </div>
+            <div>
+              <strong>0</strong>
+              <span>accounts needed</span>
             </div>
           </div>
         </section>
 
         <section className="principles">
           <h2 className="section-title">
-            Honest about what <br />
-            <em>it cannot see</em>
+            Honest about what <em>it cannot see</em>
           </h2>
           <div className="principles-grid">
             {principles.map((item) => (
               <article className="principle-card" key={item.title}>
-                <span className={"principle-icon tone-" + item.tone}>{item.icon}</span>
+                <span className="principle-icon">{item.icon}</span>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>
@@ -371,20 +465,21 @@ function Landing() {
           </div>
         </section>
 
-        <section className="statement">
-          <div className="statement-card">
-            <span>Our one rule</span>
-            <p>An item you did not check is unknown. It is never counted as fine.</p>
+        <section className="statement on-dark">
+          <div>
+            <span className="statement-label">Our one rule</span>
+            <h2>
+              An item you did not check is unknown. <em>It is never counted as fine.</em>
+            </h2>
           </div>
-          <Photo scene="notes" className="statement-art tone-sky" />
           <div className="statement-quote">
             <p>
               Good Ground keeps your observations, costs and follow-ups together, and shows you what is still unanswered before you pay anything.
             </p>
-            <a className="pill-button on-light" href="/app?start=property">
+            <a className="pill-button" href="/app?start=property">
               Start with a property
               <span className="pill-arrow">
-                <ArrowRight size={18} />
+                <ArrowRight size={16} />
               </span>
             </a>
           </div>
@@ -427,7 +522,6 @@ function Landing() {
     </>
   );
 }
-
 function ChecklistPage() {
   const [responses, setResponses] = useState<
     Record<string, "checked" | "concern">
