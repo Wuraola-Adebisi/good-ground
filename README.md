@@ -35,4 +35,4 @@ Good Ground will grow from a rental inspection companion into a renter-side hous
 
 The interface uses Geist and Geist Mono, self-hosted from `public/fonts` under the SIL Open Font License (see `GEIST-LICENSE.txt`). The subsets cover Latin, Latin Extended (including the naira sign) and Vietnamese (which includes the Yoruba letters). There are no photographs; visuals are line drawings and product views built in code.
 
-Set `SITE_URL` (for example `https://goodground.ng`) in the Vercel project settings so canonical links, social images, `sitemap.xml` and `robots.txt` use your real domain.
+The production domain is `https://findgoodgrounds.com`, set as the default in `vite.config.ts`. Canonical links, social images, `sitemap.xml` and `robots.txt` use it. Set `SITE_URL` in the Vercel project settings only to override it. Contact email: hello@findgoodgrounds.com.

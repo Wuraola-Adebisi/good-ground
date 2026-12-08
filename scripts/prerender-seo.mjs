@@ -14,7 +14,7 @@ const pages = {
   '/contact': {
     file: 'contact.html',
     title: 'Contact Good Ground',
-    description: 'Find product information and ways to get in touch with Good Ground.',
+    description: 'Email hello@findgoodgrounds.com with questions, feedback or bug reports about Good Ground.',
     robots: 'index, follow, max-image-preview:large',
   },
   '/privacy': {

@@ -213,6 +213,11 @@ function ProductWindow() {
   );
 }
 
+const CONTACT_EMAIL = "hello@findgoodgrounds.com";
+function Email() {
+  return <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>;
+}
+
 function Landing() {
   useReveal();
   const checkCount = CHECKLIST.flatMap((section) => section.items).length;
@@ -703,9 +708,8 @@ function LegalPage({ path }: { path: string }) {
         <a className="legal-back" href="/">
           <ArrowRight size={15} /> Back to home
         </a>
-        <span className="section-eyebrow">Good Ground</span>
         <h1>{title}</h1>
-        <p className="legal-updated">Last updated: 11 October 2026</p>
+        {(privacy || terms) && <p className="legal-updated">Last updated: 8 December 2026</p>}
         {privacy ? (
           <>
             <p className="legal-lead">
@@ -765,7 +769,7 @@ function LegalPage({ path }: { path: string }) {
               This policy may change as the product develops. It is a
               plain-language description of how the app works, not legal advice
               and not a statement that the product meets any specific data
-              protection law. Contact details will be published here before launch.
+              protection law. For questions about this policy, email <Email />.
             </p>
           </>
         ) : terms ? (
@@ -810,7 +814,7 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <h2>Contact</h2>
             <p>
-              Contact details will be published here before launch.
+              For questions about these terms, email <Email />.
             </p>
           </>
         ) : (
@@ -819,7 +823,7 @@ function LegalPage({ path }: { path: string }) {
               Questions or feedback about Good Ground?
             </p>
             <p>
-              Contact details will be published here before launch.
+              Send questions, feedback or bug reports to <Email />.
             </p>
             <p>
               Good Ground helps you organise your own research and records. It does not
@@ -828,7 +832,7 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <div className="contact-cta">
               <a className="site-button site-button-primary" href="/app">Open your workspace <ArrowRight size={17} /></a>
-              
+              <a className="button-secondary" href={"mailto:" + CONTACT_EMAIL}>Email us</a>
             </div>
           </>
         )}
