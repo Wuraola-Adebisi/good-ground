@@ -10,7 +10,7 @@ const statusLabels: Record<CheckStatus,string> = {okay:'Okay',concern:'Concern',
 export default function PersonalisedChecklistBuilder({property,checks,answers,onSave,onAnswer,onAddQuestion}:{property:PropertyRecord;checks:PersonalisedCheck[];answers:InspectionAnswer[];onSave:(checks:PersonalisedCheck[])=>Promise<void>;onAnswer:(id:string,status:CheckStatus)=>void;onAddQuestion:(question:string)=>void}) {
  const [floor,setFloor]=useState('Not sure'); const [water,setWater]=useState('Not sure yet'); const [power,setPower]=useState('Not sure yet');
  const [selected,setSelected]=useState<string[]>(['Water supply and pressure','Electricity reliability and costs','Flooding and drainage']);
- const [extra,setExtra]=useState(''); const [draft,setDraft]=useState<PersonalisedCheck[]>([]); const [showForm,setShowForm]=useState(checks.length===0);
+ const [extra,setExtra]=useState(''); const [draft,setDraft]=useState<PersonalisedCheck[]>([]); const [showForm,setShowForm]=useState(false);
  const [busy,setBusy]=useState(false); const [error,setError]=useState(''); const [expanded,setExpanded]=useState(true);
  const answersById=useMemo(()=>new Map<string,CheckStatus>(answers.map(answer=>[answer.itemId,answer.status] as const)),[answers]);
  function build(event:FormEvent<HTMLFormElement>){event.preventDefault();const input:ChecklistInputs={propertyType:property.propertyType,bedrooms:property.bedrooms,floor,water,power,priorities:selected,extra};setDraft(generatePersonalisedChecklist(input));setError('');}

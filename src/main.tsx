@@ -4,6 +4,7 @@ import App from './App';
 import './index.css';
 import './workspace.css';
 import './site.css';
+import './life.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode><App /></React.StrictMode>,

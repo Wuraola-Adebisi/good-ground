@@ -13,7 +13,8 @@ import {
   Eye,
   HelpCircle,
 } from "lucide-react";
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
+import MoveInEstimator from "./MoveInEstimator";
 import { CHECKLIST } from "./types";
 import { HouseTile, Glyph, Blueprint, Skyline, SurveyRule } from "./Art";
 import { Words, useReveal, CountUp } from "./Motion";
@@ -50,6 +51,9 @@ function SiteHeader() {
           </a>
           <a href="/#what-you-can-check" onClick={() => setOpen(false)}>
             What you can check
+          </a>
+          <a href="/#move-in-cost" onClick={() => setOpen(false)}>
+            Move-in cost
           </a>
           <a href="/inspection-checklist" onClick={() => setOpen(false)}>
             Checklist
@@ -88,6 +92,7 @@ function SiteFooter() {
               <b>Explore</b>
               <a href="/#how-it-works">How it works</a>
               <a href="/#what-you-can-check">What you can check</a>
+              <a href="/#move-in-cost">Move-in calculator</a>
               <a href="/inspection-checklist">Inspection checklist</a>
               <a href="/#questions">FAQs</a>
             </div>
@@ -100,11 +105,13 @@ function SiteFooter() {
             <div>
               <b>Information</b>
               <a href="/contact">Contact</a>
+              <a href="mailto:hello@findgoodgrounds.com">Email us</a>
               <a href="/privacy">Privacy policy</a>
               <a href="/terms">Terms of use</a>
             </div>
           </div>
         </div>
+        <div className="sf-wordmark" aria-hidden="true">Good Ground</div>
         <div className="site-footer-bottom">
           <span>© {new Date().getFullYear()} Good Ground</span>
           <span className="site-footer-disclaimer">
@@ -222,7 +229,6 @@ function Landing() {
     { icon: <Wallet size={20} />, title: "Count the cost", text: "Separate rent, upfront payments, refundable deposits and recurring charges.", href: "/app?view=costs", cta: "Open costs" },
     { icon: <SlidersHorizontal size={20} />, title: "Compare calmly", text: "Set your options side by side with what you saw and what it costs.", href: "/app?view=compare", cta: "Compare places" },
   ];
-  const covers = ["Damp and cracks", "Water and power", "Noise and access", "Fees and receipts", "Tenancy terms"];
   const principles = [
     { icon: <Eye size={20} />, title: "Evidence, not scores", text: "There is no opaque property score. You see what you recorded and what is still unknown." },
     { icon: <HelpCircle size={20} />, title: "Unchecked is not a pass", text: "Anything you could not verify stays marked as unknown. It is never quietly counted as okay." },
@@ -254,6 +260,9 @@ function Landing() {
           </div>
           <div className="ov-visual hero-visual">
             <Blueprint />
+            <span className="float-tag tag-a" aria-hidden="true"><i className="dot dot-cobalt" />Water: okay</span>
+            <span className="float-tag tag-b" aria-hidden="true"><i className="dot dot-clay" />Damp by the window</span>
+            <span className="float-tag tag-c" aria-hidden="true"><b>₦2,360,000</b> cash at start</span>
           </div>
         </section>
         <div className="hero-product">
@@ -261,18 +270,20 @@ function Landing() {
         </div>
 
         <section className="covers" aria-label="What a viewing should cover">
-          <p>Every viewing should cover the same ground</p>
-          <ul>
-            {covers.map((text, i) => (
-              <li key={text}>
-                <span>{String(i + 1).padStart(2, "0")}</span>
-                {text}
-              </li>
+          <p>{checkCount} checks for every viewing</p>
+          <div className="marquee">
+            {[0, 1].map(copy => (
+              <ul key={copy} className="marquee-track" aria-hidden={copy === 1 ? true : undefined}>
+                {CHECKLIST.flatMap(section => section.items).map((item, i) => (
+                  <li key={item.id} className={"mq-chip mq-" + (i % 5)}>{item.label}</li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </section>
 
         <section className="section-how" id="how-it-works">
+          <span className="kicker kicker-cobalt">How it works</span>
           <h2 className="section-title">
             Everything you need to decide on <em>a place</em>
           </h2>
@@ -431,6 +442,8 @@ function Landing() {
           </div>
         </section>
 
+        <MoveInEstimator />
+
         <SurveyRule />
         <section className="numbers">
           <h2 className="section-title">
@@ -525,10 +538,25 @@ function Landing() {
     </>
   );
 }
+const CHECKLIST_KEY = "gg-quick-checklist";
 function ChecklistPage() {
-  const [responses, setResponses] = useState<
-    Record<string, "checked" | "concern">
-  >({});
+  const [responses, setResponses] = useState<Record<string, "checked" | "concern">>(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(CHECKLIST_KEY) || "{}") as Record<string, unknown>;
+      const valid = new Set(CHECKLIST.flatMap((section) => section.items.map((item) => item.id)));
+      return Object.fromEntries(Object.entries(saved).filter(([id, v]) => valid.has(id) && (v === "checked" || v === "concern"))) as Record<string, "checked" | "concern">;
+    } catch {
+      return {};
+    }
+  });
+  useEffect(() => {
+    try {
+      if (Object.keys(responses).length) window.localStorage.setItem(CHECKLIST_KEY, JSON.stringify(responses));
+      else window.localStorage.removeItem(CHECKLIST_KEY);
+    } catch {
+      /* storage unavailable: progress lasts for this visit only */
+    }
+  }, [responses]);
   const items = CHECKLIST.flatMap((section) => section.items);
   const answered = Object.keys(responses).length;
   const concerns = Object.values(responses).filter(
@@ -587,7 +615,7 @@ function ChecklistPage() {
             <p>
               {answered === items.length
                 ? "You have responded to every item. Review your concerns before deciding."
-                : "Your progress updates as you mark each item."}
+                : "Saved in this browser as you go, so you can come back to it."}
             </p>
           </div>
           <button
@@ -675,8 +703,8 @@ function ChecklistPage() {
             <h2>Keep the details with the property.</h2>
             <p>
               Create a property record to save your responses alongside photos,
-              costs, and questions. This quick checklist page is a working
-              walkthrough; its selections are not saved to a property.
+              costs, and questions. This quick checklist remembers your answers
+              in this browser, but they are not attached to a property.
             </p>
           </div>
           <a
@@ -705,7 +733,7 @@ function LegalPage({ path }: { path: string }) {
         </a>
         <span className="section-eyebrow">Good Ground</span>
         <h1>{title}</h1>
-        <p className="legal-updated">Last updated: 11 October 2026</p>
+        <p className="legal-updated">Last updated: 20 December 2026</p>
         {privacy ? (
           <>
             <p className="legal-lead">
@@ -732,10 +760,12 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <h2>Website services</h2>
             <p>
-              The website uses Google Fonts and is hosted by Vercel. These
-              providers may receive basic technical information when your
-              browser loads the site. The app does not use analytics to track
-              how you use it.
+              The website is hosted by Vercel, which may receive basic technical
+              information when your browser loads the site. Fonts are served from
+              this site. If you use text recognition on a scanned PDF, your browser
+              downloads the recognition engine from jsDelivr; the document itself
+              stays in your browser. The app does not use analytics to track how
+              you use it.
             </p>
             <h2>Your choices</h2>
             <p>
@@ -765,7 +795,8 @@ function LegalPage({ path }: { path: string }) {
               This policy may change as the product develops. It is a
               plain-language description of how the app works, not legal advice
               and not a statement that the product meets any specific data
-              protection law. Contact details will be published here before launch.
+              protection law. Questions can be sent to{" "}
+              <a href="mailto:hello@findgoodgrounds.com">hello@findgoodgrounds.com</a>.
             </p>
           </>
         ) : terms ? (
@@ -810,7 +841,8 @@ function LegalPage({ path }: { path: string }) {
             </p>
             <h2>Contact</h2>
             <p>
-              Contact details will be published here before launch.
+              Email{" "}
+              <a href="mailto:hello@findgoodgrounds.com">hello@findgoodgrounds.com</a>.
             </p>
           </>
         ) : (
@@ -819,7 +851,9 @@ function LegalPage({ path }: { path: string }) {
               Questions or feedback about Good Ground?
             </p>
             <p>
-              Contact details will be published here before launch.
+              Email us at{" "}
+              <a href="mailto:hello@findgoodgrounds.com">hello@findgoodgrounds.com</a>.
+              We read every message.
             </p>
             <p>
               Good Ground helps you organise your own research and records. It does not
@@ -827,7 +861,8 @@ function LegalPage({ path }: { path: string }) {
               building inspections.
             </p>
             <div className="contact-cta">
-              <a className="site-button site-button-primary" href="/app">Open your workspace <ArrowRight size={17} /></a>
+              <a className="site-button site-button-primary" href="mailto:hello@findgoodgrounds.com">Email Good Ground <ArrowRight size={17} /></a>
+              <a className="button-secondary" href="/app">Open your workspace</a>
               
             </div>
           </>
