@@ -11,6 +11,18 @@ const draw = (i: number): CSSProperties => ({ ['--i' as string]: i });
 export function Blueprint({ className = '' }: { className?: string }) {
   return (
     <svg className={'blueprint ' + className} viewBox="0 0 560 360" role="img" aria-label="Line drawing of three houses on a street" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      {/* colour washes in once the lines are down */}
+      <circle className="bp-sun" cx="468" cy="72" r="38" fill="var(--sun)" stroke="none" />
+      <g className="bp-fill" stroke="none">
+        <path d="M214 120H346V316H214Z" fill="var(--tint-sky)" />
+        <path d="M40 316V196L116 140L192 196V316Z" fill="var(--tint-peach)" />
+        <path d="M368 316V184H520V316Z" fill="var(--tint-lilac)" />
+        <path d="M62 218H88V244H62ZM144 218H170V244H144ZM388 208H414V236H388ZM474 208H500V236H474Z" fill="var(--sun)" />
+        <path d="M234 144H262V176H234ZM298 144H326V176H298ZM234 196H262V228H234ZM298 196H326V228H298Z" fill="var(--sun)" className="bp-lights" />
+        <path d="M96 316V252H136V316Z" fill="var(--clay)" />
+        <path d="M258 316V252H302V316Z" fill="var(--cobalt)" />
+        <path d="M420 316V256H460V316Z" fill="var(--ink)" />
+      </g>
       <path className="bp-draw" style={draw(0)} pathLength={1} d="M12 316H548" />
       {/* left house */}
       <path className="bp-draw" style={draw(1)} pathLength={1} d="M40 316V196L116 140L192 196V316" />
@@ -99,6 +111,12 @@ const pin = (ms: number) => ({ animationDelay: ms + 'ms' } as React.CSSPropertie
 export function FloorPlan({ className = '' }: { className?: string }) {
   return (
     <svg className={'blueprint floorplan ' + className} viewBox="0 0 560 360" role="img" aria-label="Floor plan of a flat with three inspection pins: one okay, one concern and one not checked" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+      <g className="bp-fill" stroke="none">
+        <path d="M60 40H260V320H60Z" fill="var(--tint-sky)" />
+        <path d="M260 40H500V200H260Z" fill="var(--tint-peach)" />
+        <path d="M260 200H380V320H260Z" fill="var(--tint-butter)" />
+        <path d="M380 200H500V320H380Z" fill="var(--tint-lilac)" />
+      </g>
       <path className="bp-draw" style={fp(0)} pathLength={1} d="M60 40H500V320H60Z" strokeWidth="2.5" />
       <path className="bp-draw" style={fp(1)} pathLength={1} d="M260 40V118M260 168V320M260 200H350M410 200H500M380 200V320" />
       <path className="bp-draw" style={fp(2)} pathLength={1} d="M260 118L305 140A50 50 0 0 1 260 168M350 200L366 246" />
