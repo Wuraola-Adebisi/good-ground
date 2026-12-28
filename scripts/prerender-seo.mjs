@@ -92,5 +92,5 @@ for (const [route, page] of Object.entries(pages)) await writeFile(join(out, pag
 const indexable = Object.entries(pages).filter(([, page]) => page.robots.startsWith('index')).map(([route]) => route);
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + indexable.map(route => '  <url><loc>' + origin + (route === '/' ? '/' : route) + '</loc><lastmod>' + today + '</lastmod></url>').join('\n') + '\n</urlset>\n';
 await writeFile(join(out, 'sitemap.xml'), sitemap, 'utf8');
-await writeFile(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\nDisallow: /app\nDisallow: /app/\n\nSitemap: ' + origin + '/sitemap.xml\n', 'utf8');
+await writeFile(join(out, 'robots.txt'), 'User-agent: *\nAllow: /\n\nSitemap: ' + origin + '/sitemap.xml\n', 'utf8');
 console.log('Generated crawlable HTML, route metadata, structured data, sitemap and robots.txt.');
