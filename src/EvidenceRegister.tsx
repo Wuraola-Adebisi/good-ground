@@ -8,7 +8,7 @@ import { extractPdfTerms } from './pdf-intelligence';
 const makeId = () => crypto.randomUUID();
 const dateLabel = (value: string) => new Date(value + 'T12:00:00').toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' });
 const fileTypeLabel = (mime: string) => mime === 'application/pdf' ? 'PDF' : mime === 'text/plain' ? 'Text file' : mime.includes('wordprocessingml') || mime === 'application/msword' ? 'Word document' : mime.startsWith('image/') ? 'Image' : 'File';
-const fileSizeLabel = (bytes: number) => bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+const fileSizeLabel = (bytes: number) => bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
 const allowedTypes = ['application/pdf','text/plain','application/vnd.openxmlformats-officedocument.wordprocessingml.document','application/msword'];
 const categoryLabels: Record<DocumentTermCategory,string> = { rent:'Rent', deposit:'Deposit', fee:'Fees and charges', payment_date:'Payment timing', obligation:'Obligations', restriction:'Restrictions', notice:'Notice and termination', maintenance:'Repairs and maintenance' };
 
