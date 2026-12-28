@@ -28,6 +28,15 @@ const robots = await readFile(join(out, 'robots.txt'), 'utf8');
 assert.doesNotMatch(robots, /Disallow:\s*\/app/, 'workspace must remain crawlable so crawlers can see its noindex directive');
 assert.match(robots, /Sitemap: https:\/\/www\.findgoodgrounds\.com\/sitemap\.xml/, 'robots.txt must declare the production sitemap');
 
+const notFound = await readFile(join(out, '404.html'), 'utf8');
+assert.match(notFound, /<meta name="robots" content="noindex, nofollow"/, '404 page must not be indexed');
+assert.match(notFound, /<h1>This page isn't here\.<\/h1>/, '404 page must explain the missing route');
+
+const security = await readFile(join(out, '.well-known', 'security.txt'), 'utf8');
+assert.match(security, /^Contact: mailto:hello@findgoodgrounds\.com/m, 'security.txt must publish a contact');
+assert.match(security, /^Expires: \d{4}-\d{2}-\d{2}T/m, 'security.txt must have an expiry');
+assert.match(security, /^Canonical: https:\/\/www\.findgoodgrounds\.com\/\.well-known\/security\.txt/m, 'security.txt must identify its canonical URL');
+
 const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
 for (const [, canonical] of routes) assert.ok(sitemap.includes('<loc>' + canonical + '</loc>'), 'sitemap must include ' + canonical);
 assert.ok(!sitemap.includes('/app'), 'sitemap must not include the private workspace');
