@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 const out = join(process.cwd(), 'dist');
 const template = await readFile(join(out, 'index.html'), 'utf8');
-const origin = (process.env.SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://www.findgoodgrounds.com')).replace(/\/+$/, '');
+const origin = (process.env.SITE_URL || 'https://www.findgoodgrounds.com').replace(/\/+$/, '');
 const email = 'hello@findgoodgrounds.com';
 const image = origin + '/og-image.png';
 const today = new Date().toISOString().slice(0, 10);
