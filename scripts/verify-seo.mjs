@@ -25,7 +25,7 @@ const app = await readFile(join(out, 'app.html'), 'utf8');
 assert.match(app, /<meta name="robots" content="noindex, nofollow, noarchive"/, 'workspace must not be indexed');
 
 const robots = await readFile(join(out, 'robots.txt'), 'utf8');
-assert.match(robots, /Disallow: \/app/, 'robots.txt must exclude the private workspace route');
+assert.doesNotMatch(robots, /Disallow:\s*\/app/, 'workspace must remain crawlable so crawlers can see its noindex directive');
 assert.match(robots, /Sitemap: https:\/\/www\.findgoodgrounds\.com\/sitemap\.xml/, 'robots.txt must declare the production sitemap');
 
 const sitemap = await readFile(join(out, 'sitemap.xml'), 'utf8');
