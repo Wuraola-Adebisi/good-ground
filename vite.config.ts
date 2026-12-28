@@ -16,6 +16,6 @@ function siteUrlPlugin(url: string): Plugin {
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, '.', '');
-  const raw = env.SITE_URL || (env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + env.VERCEL_PROJECT_PRODUCTION_URL : DEFAULT_SITE_URL);
+  const raw = env.SITE_URL || DEFAULT_SITE_URL;
   return { plugins: [react(), siteUrlPlugin(raw.replace(/\/+$/, ''))] };
 });
