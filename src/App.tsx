@@ -595,16 +595,16 @@ export default function App() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   useEffect(() => {
     const metadata: Record<string, { title: string; description: string }> = {
-      '/': { title: 'Good Ground | Make a better move', description: 'Assess rental properties in Nigeria, record observations and questions, understand upfront costs, compare monthly housing costs with your budget, and weigh your options.' },
+      '/': { title: 'Good Ground | Make a better move with the full picture', description: 'Assess rental properties, record inspection evidence, understand upfront and recurring costs, and compare housing options with Good Ground.' },
       '/app': { title: 'Your housing workspace | Good Ground', description: 'Organise property details, inspection checks, costs, questions, photo evidence, and monthly housing budget comparisons.' },
-      '/inspection-checklist': { title: 'Rental inspection checklist for Nigeria | Good Ground', description: 'Use this practical rental viewing checklist to review building condition, water, electricity, surroundings, security, and tenancy paperwork.' },
+      '/inspection-checklist': { title: 'Rental viewing checklist for Nigeria | Good Ground', description: 'A practical rental viewing checklist for assessing building condition, damp, cracks, water, electricity, ventilation, access, security and tenancy details.' },
       '/contact': { title: 'Contact Good Ground', description: 'Get in touch with Good Ground about product questions, feedback, or the rental inspection checklist.' },
       '/privacy': { title: 'Privacy policy | Good Ground', description: 'Understand how Good Ground handles locally stored property details, inspection notes, photos, and exported backups.' },
       '/terms': { title: 'Terms of use | Good Ground', description: 'Read the terms, intended use, and limitations of the Good Ground rental decision-support tool.' },
     };
     const current = metadata[path] ?? (path.startsWith('/app/') ? metadata['/app'] : metadata['/']);
     const isWorkspace = path === '/app' || path.startsWith('/app/');
-    const canonicalUrl = window.location.origin + path;
+    const canonicalUrl = new URL(path, document.querySelector('link[rel="canonical"]')?.getAttribute('href') || window.location.origin).href;
     document.title = current.title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', current.description);
     document.querySelector('meta[name="robots"]')?.setAttribute('content', isWorkspace ? 'noindex, nofollow, noarchive' : 'index, follow, max-image-preview:large');

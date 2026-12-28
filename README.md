@@ -35,4 +35,4 @@ Good Ground will grow from a rental inspection companion into a renter-side hous
 
 The interface uses Geist and Geist Mono, self-hosted from `public/fonts` under the SIL Open Font License (see `GEIST-LICENSE.txt`). The subsets cover Latin, Latin Extended (including the naira sign) and Vietnamese (which includes the Yoruba letters). There are no photographs; visuals are line drawings and product views built in code.
 
-Set `SITE_URL` (for example `https://goodground.ng`) in the Vercel project settings so canonical links, social images, `sitemap.xml` and `robots.txt` use your real domain.
+Production SEO defaults to `https://www.findgoodgrounds.com`; set `SITE_URL` in Vercel only if the canonical domain changes. The production build emits crawlable HTML for the homepage, inspection checklist, contact, privacy and terms routes, unique route metadata, JSON-LD structured data, a sitemap and robots directives. The interactive `/app` workspace is marked `noindex` but remains crawlable so search engines can read that directive. `npm run build` runs `scripts/verify-seo.mjs` to check generated HTML, canonical URLs, structured data, robots and sitemap output.
