@@ -733,7 +733,7 @@ function LegalPage({ path }: { path: string }) {
         </a>
         <span className="section-eyebrow">Good Ground</span>
         <h1>{title}</h1>
-        <p className="legal-updated">Last updated: 20 December 2026</p>
+        <p className="legal-updated">Last updated: 28 December 2026</p>
         {privacy ? (
           <>
             <p className="legal-lead">
