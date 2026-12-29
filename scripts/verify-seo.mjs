@@ -21,6 +21,16 @@ for (const [file, canonical, heading] of routes) {
   assert.ok(html.includes('<h1>') && html.includes(heading), file + ' must contain its primary heading');
 }
 
+const homepage = await readFile(join(out, 'index.html'), 'utf8');
+assert.match(homepage, /Good Ground is a renter-side housing decision workspace/, 'homepage must explain the product before JavaScript runs');
+assert.match(homepage, /Inspection responses, notes, photos, documents, links and written records/, 'homepage must describe the evidence people can keep together');
+assert.match(homepage, /Estimate upfront cash and compare monthly housing costs with a budget/, 'homepage must explain the cost tools');
+assert.match(homepage, /Frequently asked questions/, 'homepage must answer common product questions in static HTML');
+assert.doesNotMatch(homepage, /JavaScript is required for the interactive housing workspace/, 'homepage must not present a JavaScript-required message as its only explanation');
+
+const packageJson = JSON.parse(await readFile(join(process.cwd(), 'package.json'), 'utf8'));
+assert.match(packageJson.scripts.build, /node scripts\/prerender-seo\.mjs/, 'the full build must generate static route content before deployment');
+
 const app = await readFile(join(out, 'app.html'), 'utf8');
 assert.match(app, /<meta name="robots" content="noindex, nofollow, noarchive"/, 'workspace must not be indexed');
 

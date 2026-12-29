@@ -84,7 +84,11 @@ function render(route, page) {
   html = html.replace(/<link rel="canonical" href="[^"]*" \/>/i, '<link rel="canonical" href="' + esc(canonical) + '" />');
   html = html.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/i, '<script type="application/ld+json">' + jsonLd(route, page, canonical) + '</script>');
   const fallback = '<div id="seo-fallback"><style>#seo-fallback{max-width:860px;margin:0 auto;padding:32px 24px 64px;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#20251f}#seo-fallback a{color:#245c46;text-underline-offset:3px}#seo-fallback h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.045em;max-width:780px}#seo-fallback h2{margin-top:2.5rem;font-size:1.6rem}#seo-fallback h3{margin-top:1.5rem;font-size:1.1rem}#seo-fallback .lead{font-size:1.2rem;max-width:720px;color:#4e574f}#seo-fallback .eyebrow,#seo-fallback .updated{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#657267}#seo-fallback section{margin:2rem 0}#seo-fallback li{margin:.45rem 0}#seo-fallback footer{border-top:1px solid #e5e9e4;margin-top:4rem;padding-top:1.5rem;font-size:.9rem;color:#657267}#seo-fallback nav{display:flex;flex-wrap:wrap;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #e5e9e4}#seo-fallback .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}</style><header><nav aria-label="Main navigation"><a class="brand" href="/">Good Ground</a><a href="/inspection-checklist">Inspection checklist</a><a href="/contact">Contact</a><a href="/app">Open workspace</a></nav></header><main>' + page.body + '</main><footer><p>Good Ground · Make a better move, with the full picture.</p><p><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a> · <a href="/contact">Contact</a></p><p>Decision support, not a property safety certification or legal service.</p></footer></div>';
-  html = html.replace('<div id="root"></div>', fallback + '\n    <div id="root"></div>');
+  if (html.includes('<div id="seo-fallback">')) {
+    html = html.replace(/<div id="seo-fallback">[\s\S]*?<\/div>/, fallback);
+  } else {
+    html = html.replace('<div id="root"></div>', fallback + '\n    <div id="root"></div>');
+  }
   html = html.replace('<noscript>Good Ground needs JavaScript to run. Please turn it on in your browser settings.</noscript>', '<noscript><p>Good Ground provides property information and a rental viewing guide. JavaScript is required for the interactive housing workspace.</p></noscript>');
   return html;
 }

@@ -62,7 +62,30 @@
     </script>
   </head>
   <body>
-    <noscript><p>Good Ground provides property information and a rental viewing guide. JavaScript is required for the interactive housing workspace.</p></noscript>
+    <div id="seo-fallback">
+      <style>
+        #seo-fallback{max-width:860px;margin:0 auto;padding:32px 24px 64px;font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif;color:#20251f}
+        #seo-fallback a{color:#245c46;text-underline-offset:3px}
+        #seo-fallback h1{font-size:clamp(2.2rem,6vw,4.5rem);line-height:1.08;letter-spacing:-.045em;max-width:780px}
+        #seo-fallback h2{margin-top:2.5rem;font-size:1.6rem}
+        #seo-fallback .lead{font-size:1.2rem;max-width:720px;color:#4e574f}
+        #seo-fallback .eyebrow{font-size:.82rem;letter-spacing:.08em;text-transform:uppercase;color:#657267}
+        #seo-fallback section{margin:2rem 0}
+        #seo-fallback li{margin:.45rem 0}
+        #seo-fallback nav{display:flex;flex-wrap:wrap;gap:1rem;padding-bottom:1rem;border-bottom:1px solid #e5e9e4}
+        #seo-fallback .brand{font-weight:700;margin-right:auto;color:inherit;text-decoration:none}
+        #seo-fallback footer{border-top:1px solid #e5e9e4;margin-top:4rem;padding-top:1.5rem;font-size:.9rem;color:#657267}
+      </style>
+      <header><nav aria-label="Main navigation"><a class="brand" href="/">Good Ground</a><a href="/inspection-checklist">Inspection checklist</a><a href="/contact">Contact</a><a href="/app">Open workspace</a></nav></header>
+      <main>
+        <section><p class="eyebrow">A clearer way to choose where you live</p><h1>Make a better move, with the full picture.</h1><p class="lead">Good Ground helps renters assess places they are considering, keep inspection observations and evidence together, understand the full cost of moving in, and compare options before making a decision.</p><p><a href="/app?start=property">Open your housing workspace</a> · <a href="/inspection-checklist">View the rental inspection checklist</a></p></section>
+        <section><h2>One place for the details that matter</h2><p>Good Ground is a renter-side housing decision workspace. It helps you organise information gathered while viewing places, understand what moving in will actually cost, and compare options without losing the details behind each decision.</p><ul><li><strong>Inspect and record:</strong> Practical checks for building condition, damp, visible cracks, water supply, electricity, ventilation, surroundings, access, security and tenancy details.</li><li><strong>Keep evidence together:</strong> Inspection responses, notes, photos, documents, links and written records in a dated evidence register.</li><li><strong>Understand the full cost:</strong> Separate rent, one-off fees, refundable deposits and recurring charges. Estimate upfront cash and compare monthly housing costs with a budget.</li><li><strong>Compare places:</strong> Review costs, observations, concerns and unanswered questions side by side.</li><li><strong>Review documents:</strong> Find potentially relevant terms in supported text and PDF records, with source references to help check the original.</li></ul></section>
+        <section><h2>How Good Ground works</h2><ol><li><strong>Add a place.</strong> Record its address, rent, property details, viewing date and source.</li><li><strong>Look closely.</strong> Use practical checks, save observations and flag anything that needs another look.</li><li><strong>Count the cost.</strong> Record upfront payments, deposits and recurring charges instead of relying on rent alone.</li><li><strong>Compare your options.</strong> Bring financial details and inspection records together before deciding.</li></ol></section>
+        <section><h2>Built around evidence, not property scores</h2><p>Good Ground does not turn incomplete information into a reassuring score. An unchecked item remains unknown. A concern stays visible. You can see what you recorded and what still needs an answer.</p><p>Property records are stored in your browser on the device you use. You can export a backup and restore it later. Records do not automatically sync between devices, and the workspace does not require an account.</p></section>
+        <section><h2>Frequently asked questions</h2><h3>Does Good Ground find properties for me?</h3><p>No. It helps you assess and compare places you have already found. It is not a property marketplace or agent directory.</p><h3>Does it verify a landlord or certify a property as safe?</h3><p>No. It helps organise observations and questions. It cannot verify identity, ownership, authority to rent or hidden building defects.</p><h3>What costs can I record?</h3><p>You can record rent, one-off fees, refundable deposits and recurring charges, then compare the monthly total with your housing budget.</p><h3>Where is my information stored?</h3><p>Your records are saved in the browser you use, and you do not need an account. They do not move between devices automatically. You can download a backup file at any time and restore it later or on another device.</p></section>
+      </main>
+      <footer><p>Good Ground · Make a better move, with the full picture.</p><p><a href="/privacy">Privacy policy</a> · <a href="/terms">Terms of use</a> · <a href="/contact">Contact</a></p><p>Decision support, not a property safety certification or legal service.</p></footer>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script></body>
 </html>
