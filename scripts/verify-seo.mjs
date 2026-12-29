@@ -11,13 +11,28 @@ const routes = [
   ['terms.html', 'https://www.findgoodgrounds.com/terms', 'Terms of use']
 ];
 
+const titles = new Set();
+const descriptions = new Set();
+
 for (const [file, canonical, heading] of routes) {
   const html = await readFile(join(out, file), 'utf8');
   assert.match(html, /<title>[^<]+<\/title>/, file + ' must have a title');
   assert.match(html, /<meta name="description" content="[^"]+"/, file + ' must have a description');
+  const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+  assert.ok(!titles.has(title), file + ' must have a unique title');
+  assert.ok(!descriptions.has(description), file + ' must have a unique description');
+  titles.add(title);
+  descriptions.add(description);
+  assert.ok(html.includes('<meta property="og:title"'), file + ' must include an Open Graph title');
+  assert.ok(html.includes('<meta property="og:description"'), file + ' must include an Open Graph description');
+  assert.ok(html.includes('<meta property="og:url"'), file + ' must include an Open Graph URL');
+  assert.ok(html.includes('<meta property="og:image"'), file + ' must include an Open Graph image');
+  assert.ok(html.includes('<meta name="twitter:card"'), file + ' must include a Twitter card declaration');
   assert.ok(html.includes('<link rel="canonical" href="' + canonical + '" />'), file + ' must have its canonical URL');
   assert.ok(html.includes('application/ld+json'), file + ' must include structured data');
   assert.ok(html.includes('id="seo-fallback"'), file + ' must contain crawlable HTML content');
+  assert.equal((html.match(/id="seo-fallback"/g) ?? []).length, 1, file + ' must not contain duplicate static content');
   assert.ok(html.includes('<h1>') && html.includes(heading), file + ' must contain its primary heading');
 }
 
@@ -27,6 +42,15 @@ assert.match(homepage, /Inspection responses, notes, photos, documents, links an
 assert.match(homepage, /Estimate upfront cash and compare monthly housing costs with a budget/, 'homepage must explain the cost tools');
 assert.match(homepage, /Frequently asked questions/, 'homepage must answer common product questions in static HTML');
 assert.doesNotMatch(homepage, /JavaScript is required for the interactive housing workspace/, 'homepage must not present a JavaScript-required message as its only explanation');
+
+for (const file of ['privacy.html', 'terms.html']) {
+  const html = await readFile(join(out, file), 'utf8');
+  assert.match(html, /Last updated: 28 December 2026/, file + ' must show the current published revision date');
+}
+
+const evidenceSource = await readFile(join(process.cwd(), 'src', 'EvidenceRegister.tsx'), 'utf8');
+assert.match(evidenceSource, /import\('\.\/pdf-intelligence'\)/, 'PDF processing must load only when a user analyses a PDF');
+assert.doesNotMatch(evidenceSource, /import\s+\{\s*extractPdfTerms\s*\}\s+from\s+['"]\.\/pdf-intelligence['"]/, 'PDF processing must not be part of the initial evidence-register import');
 
 const packageJson = JSON.parse(await readFile(join(process.cwd(), 'package.json'), 'utf8'));
 assert.match(packageJson.scripts.build, /node scripts\/prerender-seo\.mjs/, 'the full build must generate static route content before deployment');
