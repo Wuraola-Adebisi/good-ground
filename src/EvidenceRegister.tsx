@@ -3,7 +3,6 @@ import { FileText, Link as LinkIcon, StickyNote, Plus, Trash2, ExternalLink } fr
 import { getEvidence, removeEvidence, saveEvidence } from './db';
 import type { DocumentTermCategory, EvidenceRecord } from './types';
 import { extractDocumentTerms, groupDocumentFindings } from './document-intelligence';
-import { extractPdfTerms } from './pdf-intelligence';
 
 const makeId = () => crypto.randomUUID();
 const dateLabel = (value: string) => new Date(value + 'T12:00:00').toLocaleDateString('en-NG', { day:'numeric', month:'short', year:'numeric' });
@@ -38,7 +37,7 @@ export default function EvidenceRegister({propertyId}:{propertyId:string}) {
   setAnalysisProgress('Preparing document…');
   try {
    const extraction = item.mimeType === 'application/pdf'
-    ? await extractPdfTerms(item.blob, undefined, setAnalysisProgress)
+    ? await (await import('./pdf-intelligence')).extractPdfTerms(item.blob, undefined, setAnalysisProgress)
     : extractDocumentTerms(await item.blob.text());
    const updated = { ...item, extraction };
    await saveEvidence(updated);
